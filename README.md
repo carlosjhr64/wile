@@ -1,6 +1,6 @@
 # Wile
 
-* [VERSION 0.8.261126](https://github.com/carlosjhr64/wile/releases)
+* [VERSION 0.8.261202](https://github.com/carlosjhr64/wile/releases)
 * [github](https://www.github.com/carlosjhr64/wile)
 
 ## DESCRIPTION

@@ -42,9 +42,8 @@ class TestVersion < Test::Unit::TestCase
   end
 
   def test_bin_version
-    return unless (executable = Dir.glob('bin/*').find do |f|
-      File.file?(f) && File.executable?(f)
-    end)
+    executable = File.join('bin', File.basename(Dir.pwd))
+    return unless File.file?(executable) && File.executable?(executable)
 
     out = IO.popen([executable, '--version'], # permit
                    err: File::NULL, &:read)&.strip

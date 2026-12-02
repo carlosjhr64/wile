@@ -1,11 +1,11 @@
 Gem::Specification.new do |s|
   ## INFO ##
   s.name     = 'wile'
-  s.version  = '0.8.261126'
+  s.version  = '0.8.261202'
   s.homepage = 'https://github.com/carlosjhr64/wile'
   s.author   = 'CarlosJHR64'
   s.email    = 'carlosjhr64@gmail.com'
-  s.date     = '2026-11-26'
+  s.date     = '2026-12-02'
   s.licenses = ['MIT']
   ## DESCRIPTION ##
   s.summary  = <<~SUMMARY
@@ -45,6 +45,7 @@ Gem::Specification.new do |s|
     cache/.rubocop.yml
     cache/.ruby-version-floor
     cache/.ruby-version.erb
+    cache/.solargraph.yml
     cache/.tasks/example.rb
     cache/.title.erb
     cache/.version
