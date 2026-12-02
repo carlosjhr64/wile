@@ -18,8 +18,8 @@ module Wile
     include Sysexits
 
     def self.load_task(task)
-      if File.file?(".tasks/#{task}.rb")
-        require File.expand_path(".tasks/#{task}.rb")
+      if File.file?("#{CUSTOM}/#{task}.rb")
+        require File.expand_path("#{CUSTOM}/#{task}.rb")
       else
         require_relative "tasks/#{task}"
       end

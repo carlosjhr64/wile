@@ -46,9 +46,9 @@ Gem::Specification.new do |s|
     cache/.ruby-version-floor
     cache/.ruby-version.erb
     cache/.solargraph.yml
-    cache/.tasks/example.rb
     cache/.title.erb
     cache/.version
+    cache/.wile/example.rb
     cache/.wileignore
     cache/CREDITS.md
     cache/Gemfile

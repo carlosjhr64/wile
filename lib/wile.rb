@@ -26,6 +26,7 @@ String.disable_colorization = true unless $stdout.tty? &&
 module Wile
   ROOT = File.expand_path('..', __dir__)
   VERSION = '0.8.261202' # Must match .version
+  CUSTOM = '.wile'
   autoload :Run,       File.join(__dir__, 'wile/run')
   autoload :Sysexits,  File.join(__dir__, 'wile/sysexits')
   autoload :Utilities, File.join(__dir__, 'wile/utilities')

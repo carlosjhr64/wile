@@ -35,7 +35,7 @@ module Wile
     EXPECTED_CHANGES = [
       /README\.md/,
       /^(\.ruby-version|\.version|\.irbrc|\.config\.fish)/,
-      %r{^(lib/|bin/|\.bin/|\.git/|man/|\.tasks/)},
+      %r{^(lib/|bin/|\.bin/|\.git/|man/|#{Regexp.escape(CUSTOM)}/)},
       /^(Gemfile|TODO\.md|CREDITS\.md|History\.txt)/,
       /^(\.gemignore|\.gitignore|\.wileignore)/,
       /^(\.dictionary|\.lexicon)/,
@@ -51,7 +51,7 @@ module Wile
     end
 
     def self.missing_files(keys, found)
-      (keys - found).reject { it.start_with?('.tasks/') }
+      (keys - found).reject { it.start_with?("#{CUSTOM}/") }
     end
 
     def run

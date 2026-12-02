@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # ## wile example ##
-# Demonstrates how to create custom project tasks in .tasks/.
+# Demonstrates how to create custom project tasks in .wile/.
 # Custom tasks dynamically extend Wile by reopening Wile::Tasks.
 #
 # Options:

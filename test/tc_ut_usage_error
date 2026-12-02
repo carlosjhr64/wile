@@ -23,8 +23,8 @@ class TestUtUsageError < Test::Unit::TestCase
 
   def test_usage_error_initialize_undocumented_key_passes_through
     Dir.mktmpdir do |dir|
-      FileUtils.mkdir(File.join(dir, '.tasks'))
-      File.write(File.join(dir, '.tasks/test_undocumented.rb'),
+      FileUtils.mkdir(File.join(dir, Wile::CUSTOM))
+      File.write(File.join(dir, Wile::CUSTOM, 'test_undocumented.rb'),
                  "# No help header\nputs 123\n")
       error = Dir.chdir(dir) do
         Wile::UsageError.new('test_undocumented: custom error')

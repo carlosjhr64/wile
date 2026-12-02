@@ -289,7 +289,7 @@ The generated file follows standard Bundler syntax:
 ## HELP
 
 Wile scrapes task documentation directly from the header comments of
-task source files in `.tasks/*.rb` and `lib/wile/tasks/*.rb`:
+task source files in `.wile/*.rb` and `lib/wile/tasks/*.rb`:
 
     $ wile help                     # Show help for help and list tasks
     $ wile help build               # Show detailed help for build task
