@@ -5,7 +5,6 @@ module Wile
   # Tasks class manages the tasks available in the Wile framework.
   class Tasks
     using WileRefinements
-    include Sysexits
 
     def initialize
       @tasks = (Dir.glob("#{CUSTOM}/*.rb") + Dir.glob("#{__dir__}/tasks/*.rb"))
