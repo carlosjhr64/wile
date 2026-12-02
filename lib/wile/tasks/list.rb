@@ -20,9 +20,12 @@ module Wile
     # :reek:FeatureEnvy
     def list(options, tasks = @tasks)
       usage = Usage.new(options, *LIST_USAGE)
-      TaskLister.new(tasks, usage.args, options.format || 'USAGE').display
-    rescue ArgumentError
-      usage.error!($ERROR_INFO.message)
+      format = options.format || 'USAGE'
+      unless TaskLister::FORMATS.key?(format.upcase)
+        usage.error!("Unrecognized format '#{format}'.")
+      end
+
+      TaskLister.new(tasks, usage.args, format).display
     end
   end
 
@@ -52,7 +55,7 @@ module Wile
       matched = matched_tasks
       raise 'STOP: No task matched' if matched.empty?
 
-      display_tasks(matched, FORMATS.fetch(resolve_format))
+      display_tasks(matched, FORMATS.fetch(@format.upcase))
     end
 
     private
@@ -80,13 +83,6 @@ module Wile
 
     def match?(task)
       @args.any? { task.match?(it) }
-    end
-
-    def resolve_format
-      fmt = @format.upcase
-      return fmt if FORMATS.key?(fmt)
-
-      raise ArgumentError, "Unrecognized format '#{@format}'."
     end
 
     def puts_code(task)

@@ -625,7 +625,6 @@ float
 float_node
 floor
 flush
-fmt
 fnm
 force
 foreach
@@ -1060,7 +1059,6 @@ res
 reset
 reset_method
 resolve
-resolve_format
 resolve_gem_which
 resolve_local_method
 resolve_os_which
