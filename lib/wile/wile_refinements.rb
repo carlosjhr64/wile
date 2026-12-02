@@ -7,8 +7,8 @@ module Wile
   # Utility methods for the Wile project.
   module WileRefinements
     COMMON_CLASSES = [
-      String, Array, Hash, File, Set, Pathname, Time, Exception, Method,
-      Enumerator, Thread
+      String, Array, Hash, Numeric, File, Set, Pathname, Time, Exception,
+      Method, Enumerator, Thread
     ].freeze
     SYM_OP = %r{[-=!<>&|*+%/^~]}
     ANSI_SGR = /\e\[[0-9;]*m/

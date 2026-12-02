@@ -158,6 +158,7 @@ NULL
 NVIM_BIN
 NVIM_USAGE
 NoteLister
+Numeric
 NvimFiles
 NvimLauncher
 ONELINER
