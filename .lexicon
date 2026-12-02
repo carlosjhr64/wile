@@ -529,6 +529,7 @@ download_archive
 downto
 dpc
 drain
+drain_queue
 duck
 dump
 dump_file
@@ -1006,6 +1007,7 @@ raise
 range
 ranked_tests
 ranks
+ratio
 raw
 rbenv
 rbenv_bin
@@ -1163,6 +1165,7 @@ src
 standard_library
 start
 start_with
+start_workers
 started
 stat
 state
@@ -1177,6 +1180,7 @@ stop
 store
 store_method
 str
+stream
 strftime
 strict
 string
@@ -1215,6 +1219,7 @@ test_files
 tests
 text
 tf
+threads
 throw
 timeout
 times
@@ -1332,6 +1337,7 @@ with_object
 with_scope
 word
 word_regexp
+worker
 workers
 write
 write_cons

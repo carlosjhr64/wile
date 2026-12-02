@@ -43,4 +43,31 @@ class TestUtThreadPool < Test::Unit::TestCase
     end
     assert_operator peak, :<=, 2
   end
+
+  def test_drain_queue_handles_false_items
+    queue = Wile::ThreadPool.build_queue([1, false, 2])
+    seen = []
+    Wile::ThreadPool.drain_queue(queue) { seen << it }
+    assert_equal [1, false, 2], seen
+  end
+
+  def test_stream_processes_queued_items
+    mutex = Mutex.new
+    results = []
+    worker = ->(item) { mutex.synchronize { results << (item * 2) } }
+    Wile::ThreadPool.new(workers: 3).stream(worker) do |queue|
+      (1..5).each { queue << it }
+    end
+    assert_equal [2, 4, 6, 8, 10], results.sort
+  end
+
+  def test_stream_closes_queue_on_error
+    worker = ->(_item) {}
+    assert_raise(RuntimeError) do
+      Wile::ThreadPool.new(workers: 2).stream(worker) do |queue|
+        queue << 1
+        raise 'boom'
+      end
+    end
+  end
 end
