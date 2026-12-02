@@ -23,6 +23,11 @@ module Wile
   # CodeContent class generates code content for the Wile framework.
   # :reek:InstanceVariableAssumption
   class CodeContent < Prism::Visitor
+    STRUCT_TYPES = {
+      'Struct' => %i[new attr_accessor],
+      'Data' => %i[define attr_reader]
+    }.freeze
+    private_constant :STRUCT_TYPES
     def generate(fnm, &blk)
       @emitter = Emitter.new(blk)
       Prism.parse_file(fnm).value.accept(self)
@@ -86,7 +91,7 @@ module Wile
     def emit_casgn(full, node_)
       val_ = node_.value
       type = @emitter.emit_casgn(full, val_)
-      emit_struct(full, val_) if type == 'Struct'
+      emit_struct(full, val_, type) if STRUCT_TYPES.key?(type)
     end
 
     def special_call?(node_, name)
@@ -102,11 +107,12 @@ module Wile
       @emitter.with_scope(*scopes) { node_.block.accept(self) }
     end
 
-    def emit_struct(full, call_)
-      return unless call_.is_a?(Prism::CallNode) && call_.name == :new
+    def emit_struct(full, call_, type)
+      ctor, attr = STRUCT_TYPES[type]
+      return unless call_.is_a?(Prism::CallNode) && call_.name == ctor
 
       @emitter.with_scope(full.delete_prefix("#{@emitter.scope_str}::")) do
-        @emitter.emit_attrs(:attr_accessor, call_)
+        @emitter.emit_attrs(attr, call_)
         call_.block&.accept(self)
       end
     end

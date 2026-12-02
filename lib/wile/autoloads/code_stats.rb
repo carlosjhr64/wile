@@ -83,7 +83,7 @@ module Wile
          [<>]=?|[+\-*/%&|^~]|\w+[!=?]?)}x => :method_name,
       /^(?<pad>\s*)end$/ => :scope_end,
       /^\s*(?<cat>private|public|protected|# category: \w+)$/ => :category_set,
-      /^(?<pad>\s*)(?:(?<scope>[A-Z]\w*)\s*=\s*Struct\.new\b|
+      /^(?<pad>\s*)(?:(?<scope>[A-Z]\w*)\s*=\s*(?:Struct\.new|Data\.define)\b|
        [A-Z]\w*\s*=[^=~<>])/x => :casgn
     }.freeze
     ENDLESS_DEF = /\A\s*def\s+[^\s(]+(?:\([^)]*\))?\s+=\s/

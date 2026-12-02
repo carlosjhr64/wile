@@ -101,7 +101,8 @@ module Wile
     TYPES = {
       'array' => Array, 'hash' => Hash, 'regexp' => Regexp,
       'str' => String, 'dstr' => String, 'sym' => Symbol,
-      'int' => Integer, 'float' => Float, 'Struct' => Class, 'lambda' => Proc
+      'int' => Integer, 'float' => Float, 'Struct' => Class,
+      'Data' => Class, 'lambda' => Proc
     }.freeze
 
     # pp is autoloaded

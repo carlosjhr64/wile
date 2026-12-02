@@ -29,6 +29,17 @@ class TestUtContent < Test::Unit::TestCase
     assert_true run_colorized(broken).red?
   end
 
+  def test_colorized_mode_resolves_data_define
+    source = <<~RUBY
+      class Foo
+        Rec = Data.define(:a, :b) do
+          def total = a + b
+        end
+      end
+    RUBY
+    assert_false run_colorized(source).red?
+  end
+
   private
 
   def run_colorized(source)

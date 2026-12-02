@@ -48,17 +48,22 @@ class TestUtCodeContent < Test::Unit::TestCase
   STRUCT_SAMPLE = <<~RUBY
     class Foo
       Item = Struct.new(:a) { def hi = a }
+      Rec = Data.define(:x, :y) { def sum = x + y }
       class << self
         def ping = 1
       end
     end
   RUBY
 
-  def test_generate_handles_struct_and_singleton_class
+  def test_generate_handles_struct_data_and_singleton_class
     lines = generate_lines(STRUCT_SAMPLE)
     assert_includes lines, 'casgn Foo::Item Struct'
     assert_includes lines, '#attr_accessor Foo::Item#a'
     assert_includes lines, 'def Foo::Item#hi'
+    assert_includes lines, 'casgn Foo::Rec Data'
+    assert_includes lines, '#attr_reader Foo::Rec#x'
+    assert_includes lines, '#attr_reader Foo::Rec#y'
+    assert_includes lines, 'def Foo::Rec#sum'
     assert_includes lines, 'def Foo.ping'
   end
 

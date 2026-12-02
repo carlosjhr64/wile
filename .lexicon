@@ -225,6 +225,7 @@ SHA256
 SLOW_TESTS
 SORTS
 SPECIALS
+STRUCT_TYPES
 SUPPORTED_SHELLS
 SYM_OP
 Scanner
@@ -454,6 +455,7 @@ cp
 cp_r
 csv
 cswp
+ctor
 cur
 curr
 current
@@ -468,6 +470,7 @@ default_gem
 default_msg
 default_run_msg
 default_workers
+define
 delete
 delete_at
 delete_prefix
