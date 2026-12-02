@@ -3,23 +3,28 @@
 # Wile namespace.
 module Wile
   # Usage class validates the command-line arguments for a task.
+  # :reek:MissingSafeMethod
   class Usage
     attr_reader :args
 
     def initialize(options, message, *validators)
-      keys        = options.to_h.keys
-      @args       = options.args
-      @opts       = keys.grep(String).select { it.length > 1 } - %w[task args]
-      @message    = message
-      @validators = validators
-      validate
+      keys     = options.to_h.keys
+      @args    = options.args
+      @opts    = keys.grep(String).select { it.length > 1 } - %w[task args]
+      @task    = options.task
+      @message = message
+      validate!(validators)
+    end
+
+    def error!(message = @message, task: @task)
+      raise UsageError, "#{task}: #{message}"
     end
 
     private
 
-    def validate
-      @validators.each do |validator|
-        raise UsageError, @message unless validator_type_check(validator)
+    def validate!(validators)
+      validators.each do |validator|
+        error! unless validator_type_check(validator)
       end
     end
 
