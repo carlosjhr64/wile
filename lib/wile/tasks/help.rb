@@ -6,13 +6,14 @@
 module Wile
   # This file is loaded upon a :help task request.
   class Tasks
-    HELP_USAGE = ['help: Takes one or more tasks.', Set[]].freeze
+    HELP_USAGE = ['Takes one or more tasks.', Set[]].freeze
 
     def help(options)
-      tasks = Usage.new(options, *HELP_USAGE).args&.map do |tsk|
+      usage = Usage.new(options, *HELP_USAGE)
+      tasks = usage.args&.map do |tsk|
         find(tsk) || warn("Missing task: #{tsk}".yellow)
       end&.compact || %i[help list]
-      raise UsageError, 'help: No tasks matched.' if tasks.empty?
+      usage.error!('No tasks matched.') if tasks.empty?
 
       display_help(tasks)
     end

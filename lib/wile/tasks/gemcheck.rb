@@ -11,7 +11,7 @@ module Wile
   # This file is loaded upon a :gemcheck task request.
   class Tasks
     GEMCHECK_USAGE = [
-      'gemcheck: Takes no arguments with optional all flag.',
+      'Takes no arguments with optional all flag.',
       0,
       Set['all']
     ].freeze

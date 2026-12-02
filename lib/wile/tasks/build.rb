@@ -8,7 +8,7 @@
 module Wile
   # This file is loaded upon a :build task request.
   class Tasks
-    BUILD_USAGE = ['build: Takes no arguments with optional force flag.',
+    BUILD_USAGE = ['Takes no arguments with optional force flag.',
                    0, Set['force']].freeze
 
     def build(options, gmu = GemUtils.new, git = Git)

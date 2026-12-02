@@ -10,7 +10,7 @@
 module Wile
   # This file is loaded upon a :todo task request.
   class Tasks
-    TODO_USAGE = ['todo: Optionally takes one or more arguments.', Set[]].freeze
+    TODO_USAGE = ['Optionally takes one or more arguments.', Set[]].freeze
 
     def todo(options)
       Utilities.project_root? do |missing|

@@ -14,7 +14,7 @@
 module Wile
   # This file is loaded upon a :methods task request.
   class Tasks
-    METHODS_USAGE = ['methods: Optionally takes one or more arguments.',
+    METHODS_USAGE = ['Optionally takes one or more arguments.',
                      Set['name']].freeze
 
     def methods(options)

@@ -8,7 +8,7 @@
 module Wile
   # This file is loaded upon a :lexicon task request.
   class Tasks
-    LEXICON_USAGE = ['lexicon: Takes no arguments.',
+    LEXICON_USAGE = ['Takes no arguments.',
                      0, Set['check', 'yes']].freeze
 
     def lexicon(options)

@@ -11,7 +11,7 @@ module Wile
   # This file is loaded upon a :oscheck task request.
   class Tasks
     OSCHECK_USAGE = [
-      'oscheck: Takes no arguments with optional all flag.',
+      'Takes no arguments with optional all flag.',
       0,
       Set['all']
     ].freeze

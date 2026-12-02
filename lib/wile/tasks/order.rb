@@ -20,7 +20,7 @@
 module Wile
   # This file is loaded upon a :order task request.
   class Tasks
-    ORDER_USAGE = ['order: Takes one or two arguments.', (1..2), Set[]].freeze
+    ORDER_USAGE = ['Takes one or two arguments.', (1..2), Set[]].freeze
 
     def order(options)
       filename, sort = Usage.new(options, *ORDER_USAGE).args

@@ -7,7 +7,7 @@
 module Wile
   # This file is loaded upon a :note task request.
   class Tasks
-    NOTE_USAGE = ['note: Optionally takes one or more arguments.', Set[]].freeze
+    NOTE_USAGE = ['Optionally takes one or more arguments.', Set[]].freeze
 
     def note(options)
       Utilities.project_root? do |missing|

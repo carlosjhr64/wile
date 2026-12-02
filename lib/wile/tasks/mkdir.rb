@@ -6,7 +6,7 @@
 module Wile
   # This file is loaded upon a :mkdir task request.
   class Tasks
-    MKDIR_USAGE = ['mkdir: Takes one argument.', 1, /^[\w-]+$/, Set[]].freeze
+    MKDIR_USAGE = ['Takes one argument.', 1, /^[\w-]+$/, Set[]].freeze
 
     def mkdir(options)
       dirname, = Usage.new(options, *MKDIR_USAGE).args

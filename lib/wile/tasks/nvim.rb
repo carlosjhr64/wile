@@ -9,7 +9,7 @@
 module Wile
   # This file is loaded upon a :nvim task request.
   class Tasks
-    NVIM_USAGE = ['nvim: Optionally takes one or more arguments ' \
+    NVIM_USAGE = ['Optionally takes one or more arguments ' \
                   'with optional list flag.',
                   Set['list']].freeze
 

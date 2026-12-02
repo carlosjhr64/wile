@@ -8,7 +8,7 @@
 module Wile
   # This file is loaded upon a :bump task request.
   class Tasks
-    BUMP_USAGE = ['bump: Optionally takes one argument (major|minor|build).',
+    BUMP_USAGE = ['Optionally takes one argument (major|minor|build).',
                   (..1), /^(major|minor|build)$/, Set[]].freeze
 
     def bump(options, info = Info.info)

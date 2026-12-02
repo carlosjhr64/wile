@@ -9,22 +9,22 @@
 module Wile
   # This file is loaded upon a :content task request.
   class Tasks
-    CONTENT_USAGE = ['content: Takes one or more filenames.',
+    CONTENT_USAGE = ['Takes one or more filenames.',
                      %r{^[-\w./]+$}, (1..), Set['dump', 'raw']].freeze
 
     def content(options)
-      files = content_files(options)
+      usage = Usage.new(options, *CONTENT_USAGE)
+      files = content_files(usage, options)
       return content_dump(files) if options.dump?
       raise 'STOP: unresolved calls' if Content.new(files, options).red?
     end
 
     private
 
-    def content_files(options)
-      raise UsageError, 'content: Cannot combine --dump and --raw.' if
+    def content_files(usage, options)
+      usage.error!('Cannot combine --dump and --raw.') if
         options.dump? && options.raw?
-
-      files = Usage.new(options, *CONTENT_USAGE).args.select do |filename|
+      files = usage.args.select do |filename|
         File.file?(filename) || warn("File not found: #{filename}".red)
       end
       raise 'No files selected.' if files.empty?

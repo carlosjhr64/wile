@@ -10,7 +10,7 @@ module Wile
   # This file is loaded upon a :compare task request.
   class Tasks
     COMPARE_USAGE = [
-      'compare: Optionally takes one or more file matchers.', Set[]
+      'Optionally takes one or more file matchers.', Set[]
     ].freeze
 
     def compare(options)

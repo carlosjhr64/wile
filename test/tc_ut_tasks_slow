@@ -76,10 +76,10 @@ module UtTasksHelpers
   end
 
   def fake_options(args, flags = {})
-    h = { 'task' => 'task', 'args' => args }
+    h = { 'task' => 'list', 'args' => args }
     flags.each { |k, v| h[k.to_s] = v }
     meths = flags.keys.map { :"#{it}?" }
-    obj = Struct.new(:args, *meths).new(args, *flags.values)
+    obj = Struct.new(:args, :task, *meths).new(args, 'list', *flags.values)
     obj.define_singleton_method(:to_h) { h }
     obj
   end

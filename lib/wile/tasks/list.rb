@@ -13,13 +13,16 @@ module Wile
   # :reek:InstanceVariableAssumption
   class Tasks
     LIST_USAGE = [
-      'list: Optionally takes one or more tasks with optional format flag.',
+      'Optionally takes one or more tasks with optional format flag.',
       Set['format']
     ].freeze
 
+    # :reek:FeatureEnvy
     def list(options, tasks = @tasks)
-      args = Usage.new(options, *LIST_USAGE).args
-      TaskLister.new(tasks, args, options.format || 'USAGE').display
+      usage = Usage.new(options, *LIST_USAGE)
+      TaskLister.new(tasks, usage.args, options.format || 'USAGE').display
+    rescue ArgumentError
+      usage.error!($ERROR_INFO.message)
     end
   end
 
@@ -47,7 +50,7 @@ module Wile
 
     def display
       matched = matched_tasks
-      raise 'No task matched' if matched.empty?
+      raise 'STOP: No task matched' if matched.empty?
 
       display_tasks(matched, FORMATS.fetch(resolve_format))
     end
@@ -83,7 +86,7 @@ module Wile
       fmt = @format.upcase
       return fmt if FORMATS.key?(fmt)
 
-      raise UsageError, "list: Unrecognized format '#{@format}'."
+      raise ArgumentError, "Unrecognized format '#{@format}'."
     end
 
     def puts_code(task)

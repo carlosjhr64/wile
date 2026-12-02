@@ -9,7 +9,7 @@
 module Wile
   # This file is loaded upon a :publish task request.
   class Tasks
-    PUBLISH_USAGE = ['publish: Takes one argument.',
+    PUBLISH_USAGE = ['Takes one argument.',
                      1, /^\d+\.\d+\.\d+$/, Set[]].freeze
 
     def publish(options)

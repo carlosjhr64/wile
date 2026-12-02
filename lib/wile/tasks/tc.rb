@@ -14,7 +14,7 @@ module Wile
   # This file is loaded upon a :tc task request.
   class Tasks
     TC_USAGE = [
-      'tc: Optionally takes scope (project, wile, all), matchers, and --raw.',
+      'Optionally takes scope (project, wile, all), matchers, and --raw.',
       Set['raw']
     ].freeze
 

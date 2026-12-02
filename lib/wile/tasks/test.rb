@@ -11,7 +11,7 @@ module Wile
   # This file is loaded upon a :test task request.
   class Tasks
     TEST_USAGE = [
-      'test: Takes at most two arguments with optional batch/list/quiet flags.',
+      'Takes at most two arguments with optional batch/list/quiet flags.',
       (..2), Set['batch', 'list', 'quiet']
     ].freeze
 

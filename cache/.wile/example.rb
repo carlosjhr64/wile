@@ -22,7 +22,7 @@ module Wile
     #   * Regexp (matches positional arguments)
     #   * Set (whitelists allowed options from bin/wile reserved list)
     EXAMPLE_USAGE = [
-      'example: Accepts at most one name, and flags: detailed, limit, reverse.',
+      'Accepts at most one name, and flags: detailed, limit, reverse.',
       (0..1),
       Set['detailed', 'limit', 'reverse']
     ].freeze

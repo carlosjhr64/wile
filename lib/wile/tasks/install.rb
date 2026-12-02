@@ -9,7 +9,7 @@
 module Wile
   # This file is loaded upon a :install task request.
   class Tasks
-    INSTALL_USAGE = ['install: Takes no arguments with optional force flag.',
+    INSTALL_USAGE = ['Takes no arguments with optional force flag.',
                      0, Set['force']].freeze
 
     def install(options, gmu = GemUtils.new, git = Git)

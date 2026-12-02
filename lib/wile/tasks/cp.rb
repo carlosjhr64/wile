@@ -9,7 +9,7 @@ module Wile
   # This file is loaded upon a :cp task request.
   class Tasks
     CP_USAGE = [
-      'cp: Optionally takes one argument and flags: force, trace.',
+      'Optionally takes one argument and flags: force, trace.',
       (0..1),
       Set['force', 'trace']
     ].freeze

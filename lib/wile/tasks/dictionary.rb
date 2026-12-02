@@ -8,7 +8,7 @@
 module Wile
   # This file is loaded upon a :dictionary task request.
   class Tasks
-    DICTIONARY_USAGE = ['dictionary: Takes no arguments.',
+    DICTIONARY_USAGE = ['Takes no arguments.',
                         0, Set['check', 'yes']].freeze
 
     def dictionary(options)

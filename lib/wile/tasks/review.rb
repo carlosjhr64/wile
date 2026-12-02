@@ -13,7 +13,7 @@ module Wile
   # This file is loaded upon a :review task request.
   class Tasks
     REVIEW_USAGE = [
-      'review: May take one target with optional all/strict/only flags.',
+      'May take one target with optional all/strict/only flags.',
       (0..1), Set['all', 'strict', 'only']
     ].freeze
 

@@ -9,15 +9,16 @@ require_relative '../lib/wile/help'
 
 # Mock options helper mimicking HelpParser output structure.
 class MockOptions
-  attr_reader :args
+  attr_reader :args, :task
 
-  def initialize(args: nil, **opts)
+  def initialize(args: nil, task: 'list', **opts)
     @args = args
+    @task = task
     @opts = opts.transform_keys(&:to_s)
   end
 
   def to_h
-    @opts.merge('args' => @args)
+    @opts.merge('task' => @task, 'args' => @args)
   end
 end
 
@@ -32,7 +33,7 @@ class TestUtUsage < Test::Unit::TestCase
   def test_initialize_range_validator_raises_usage_error
     opt = MockOptions.new(args: %w[foo bar baz])
     assert_raise(Wile::UsageError) do
-      Wile::Usage.new(opt, 'list: out of range', 0..1)
+      Wile::Usage.new(opt, 'out of range', 0..1)
     end
   end
 
@@ -45,7 +46,7 @@ class TestUtUsage < Test::Unit::TestCase
   def test_initialize_integer_validator_raises_usage_error
     opt = MockOptions.new(args: %w[one two])
     assert_raise(Wile::UsageError) do
-      Wile::Usage.new(opt, 'list: wrong size', 1)
+      Wile::Usage.new(opt, 'wrong size', 1)
     end
   end
 
@@ -58,7 +59,7 @@ class TestUtUsage < Test::Unit::TestCase
   def test_initialize_regexp_validator_raises_usage_error
     opt = MockOptions.new(args: %w[alpha 123])
     assert_raise(Wile::UsageError) do
-      Wile::Usage.new(opt, 'list: format error', /^[a-z]+$/)
+      Wile::Usage.new(opt, 'format error', /^[a-z]+$/)
     end
   end
 
@@ -83,7 +84,7 @@ class TestUtUsage < Test::Unit::TestCase
   def test_initialize_set_validator_raises_usage_error_on_disallowed_option
     opt = MockOptions.new(args: ['test'], bogus: true)
     assert_raise(Wile::UsageError) do
-      Wile::Usage.new(opt, 'list: bad flag', Set['strict'])
+      Wile::Usage.new(opt, 'bad flag', Set['strict'])
     end
   end
 
@@ -91,6 +92,12 @@ class TestUtUsage < Test::Unit::TestCase
     opt = MockOptions.new(args: ['single'], strict: true)
     usage = Wile::Usage.new(opt, 'msg', 1, Set['strict'], /^[a-z]+$/)
     assert_equal ['single'], usage.args
+  end
+
+  def test_error_bang_raises_usage_error
+    usage = Wile::Usage.new(MockOptions.new(args: ['item']), 'default msg', 1)
+    err = assert_raise(Wile::UsageError) { usage.error!('custom msg') }
+    assert_include err.message, 'custom msg'
   end
 
   def test_initialize_raises_argument_error_on_invalid_validator

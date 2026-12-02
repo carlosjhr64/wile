@@ -10,7 +10,7 @@ module Wile
   # This file is loaded upon a :gemfile task request.
   class Tasks
     GEMFILE_USAGE = [
-      'gemfile: Takes no arguments with optional dump flag.',
+      'Takes no arguments with optional dump flag.',
       0, Set['dump']
     ].freeze
 

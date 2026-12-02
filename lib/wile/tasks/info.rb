@@ -7,7 +7,7 @@
 module Wile
   # This file is loaded upon a :info task request.
   class Tasks
-    INFO_USAGE = ['info: Takes no arguments.', 0, Set[]].freeze
+    INFO_USAGE = ['Takes no arguments.', 0, Set[]].freeze
 
     def info(options, info = Info.info)
       Utilities.project_root? do |missing|

@@ -8,7 +8,7 @@ module Wile
   # This file is loaded upon a :ruby task request.
   class Tasks
     RUBY_USAGE = [
-      'ruby: Optionally takes file matchers.',
+      'Optionally takes file matchers.',
       Set[]
     ].freeze
 

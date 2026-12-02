@@ -7,7 +7,7 @@
 module Wile
   # This file is loaded upon a :dependencies task request.
   class Tasks
-    DEPENDENCIES_USAGE = ['dependencies: Takes no arguments.', 0, Set[]].freeze
+    DEPENDENCIES_USAGE = ['Takes no arguments.', 0, Set[]].freeze
 
     def dependencies(options, dpc = Dependencies.new)
       Utilities.project_root? do |missing|
