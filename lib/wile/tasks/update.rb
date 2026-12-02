@@ -52,14 +52,15 @@ module Wile
     def report
       return puts 'up-to-date'.green if Git.clean?
 
-      Git.diff(*diff_targets)
+      paths = diff_targets
+      Git.diff(*paths) unless paths.empty?
       puts 'verify updated changes'.red
     end
 
     def diff_targets
-      paths = [@info.readme, @info.gemspec]
-      paths << 'man' if File.directory?('man')
-      paths
+      paths = { 'README' => @info.readme, 'gemspec' => @info.gemspec,
+                'man' => 'man' }
+      Array(paths.fetch(@target) { paths.values }).select { File.exist?(it) }
     end
   end
   Tasks.private_constant :Updater

@@ -128,6 +128,19 @@ class TestUtTasks < Test::Unit::TestCase
     end
   end
 
+  def test_updater_diff_targets
+    klass = Wile::Tasks.const_get(:Updater)
+    Dir.mktmpdir do |dir|
+      Dir.chdir(dir) do
+        File.write('README.md', "hi\n")
+        fn = ->(t = nil) { klass.new(Wile::Info.new, t).send(:diff_targets) }
+        assert_equal ['README.md'], fn.call('README')
+        assert_empty fn.call('gemspec')
+        assert_equal ['README.md'], fn.call
+      end
+    end
+  end
+
   def test_gemfile_flow
     spec = FakeGemspec.new([FakeGem.new('a')],
                            [FakeGem.new('a'), FakeGem.new('b')])
