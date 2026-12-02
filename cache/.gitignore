@@ -6,3 +6,4 @@ tmp/*
 !tmp/README.md
 /.cache
 /.config
+/wiki
