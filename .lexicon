@@ -9,6 +9,7 @@ ATTR_SUFFIXES
 AVAILABLE_CHECKS
 ArgumentError
 Array
+ArrayNode
 BEST_COMPRESSION
 BIN_DIR
 BUILD_PACKAGES
@@ -38,6 +39,8 @@ CUSTOM
 Cache
 CallNode
 Class
+ClassVariableOrWriteNode
+ClassVariableWriteNode
 CodeContent
 CodeData
 CodeDataFunction
@@ -47,8 +50,12 @@ Colorizer
 CommandVersion
 Comparer
 ConsoleBlocks
+ConstantOrWriteNode
 ConstantPathNode
+ConstantPathOrWriteNode
+ConstantPathWriteNode
 ConstantReadNode
+ConstantWriteNode
 Content
 Copier
 DEFAULT_FILE
@@ -109,6 +116,7 @@ File
 FileUtils
 Find
 Float
+FloatNode
 GEMCHECK_USAGE
 GEMFILE_USAGE
 Gem
@@ -118,9 +126,12 @@ GemUtils
 GemfileWriter
 Gemspec
 Git
+GlobalVariableOrWriteNode
+GlobalVariableWriteNode
 GzipWriter
 HELP_USAGE
 Hash
+HashNode
 Help
 HelpParser
 INFINITY
@@ -130,7 +141,11 @@ IO
 Info
 InfoDisplay
 Installer
+InstanceVariableOrWriteNode
+InstanceVariableWriteNode
 Integer
+IntegerNode
+InterpolatedStringNode
 JSON
 KERNEL
 Kernel
@@ -141,6 +156,8 @@ LIST_USAGE
 LOCAL_DIR
 LexiconUpdater
 LoadError
+LocalVariableOrWriteNode
+LocalVariableWriteNode
 MATCHERS
 METHODS_USAGE
 METHOD_CALL
@@ -174,6 +191,7 @@ OptionsDictionary
 OrderOptimizer
 OrderRunner
 PASCAL_KEY
+PATH_NODES
 PATH_SEPARATOR
 PATTERNS
 PERM_WIDTH
@@ -193,6 +211,7 @@ Queue
 RBENV_INFO
 RBENV_INIT_LINE
 RBENV_URL
+RECEIVERS_USAGE
 REF
 RELEASES_URL
 REQUIRED_BOOTSTRAP_GEMS
@@ -211,6 +230,7 @@ RUBY_VERSION
 Range
 RbConfig
 Readme
+Receivers
 Regexp
 Renderer
 Resolver
@@ -240,6 +260,7 @@ StandardError
 State
 Status
 String
+StringNode
 Struct
 Symbol
 SymbolNode
@@ -274,6 +295,7 @@ VALIDATORS
 VERSION
 Version
 Visitor
+WRITE_NODES
 Wile
 WileRefinements
 Zlib
@@ -318,6 +340,8 @@ asset
 assets
 assoc
 ast
+ast_classes
+at
 attr
 attr_accessor
 attr_reader
@@ -384,6 +408,7 @@ chomp
 chunk
 circular
 class
+classify
 classify_external
 clean
 clear_paths
@@ -421,6 +446,7 @@ commit
 commit_and_tag
 common_ruby_method_name
 compact
+compact_child_nodes
 compare
 config_file
 configure_default_shell
@@ -430,6 +456,7 @@ confirm
 console_start
 const
 const_get
+const_match
 constant_path
 constant_type
 constants
@@ -457,6 +484,8 @@ cp_r
 csv
 cswp
 ctor
+ctor_call
+ctors
 cur
 curr
 current
@@ -519,6 +548,7 @@ display_help
 display_list
 display_missing
 display_none
+display_receivers
 display_reused
 display_section
 display_tasks
@@ -679,6 +709,7 @@ gets
 git
 git_init
 glob
+gm
 gmu
 gray
 green
@@ -741,6 +772,7 @@ inventory
 io
 irbrc
 is_a
+iso8601
 isolate
 it
 item
@@ -783,6 +815,7 @@ ljust
 load_dependencies
 load_groups
 load_task
+local
 loop
 lstrip
 m
@@ -839,6 +872,7 @@ missing_preamble_gems
 missing_root_files
 mkdir
 mkdir_p
+mktime
 mktmpdir
 mlc
 mm
@@ -869,6 +903,7 @@ new
 next_index
 nil
 no_verify
+node
 node_
 normal
 note
@@ -917,6 +952,7 @@ pair
 pair_majors
 pairs
 pandoc_args
+parent
 parse
 parse_checks
 parse_content_line
@@ -1032,7 +1068,9 @@ readme
 ready
 receiver
 receiver_
+receivers
 recognized
+record
 record_attr
 record_call
 record_casgn
@@ -1040,6 +1078,7 @@ record_gems
 record_history
 record_missing
 record_os
+recv
 red
 reek
 refine
@@ -1108,6 +1147,7 @@ run_subcommand
 rungems
 scan
 scan_file
+scan_source
 sclass
 scope
 scope_end
@@ -1190,6 +1230,7 @@ strict
 string
 string_node
 strip
+strptime
 sub
 suffix
 sum
@@ -1242,6 +1283,7 @@ total
 trace
 track_class_var
 tracker
+transform_values
 tri
 truthy
 try_swap
@@ -1259,6 +1301,7 @@ unlink
 unqualified
 unresolved
 unused
+unwrap_freeze
 upcase
 update
 update_block
@@ -1274,6 +1317,7 @@ user
 user_shell
 username
 using
+utc
 utilities
 utilities_check
 val
@@ -1329,6 +1373,7 @@ visit_optional_parameter_node
 visit_refine
 visit_singleton_class_node
 vrs
+walk
 warn
 warn_missing
 warn_missing_version
@@ -1345,6 +1390,7 @@ worker
 workers
 write
 write_cons
+write_name
 write_version
 x
 year

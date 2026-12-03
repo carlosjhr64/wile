@@ -1,0 +1,50 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'tmpdir'
+require_relative 'test_helper'
+require_relative '../lib/wile'
+require_relative '../lib/wile/run'
+
+# Unit tests for Wile::Receivers.
+class TestUtReceivers < Test::Unit::TestCase
+  SAMPLE = <<~RUBY
+    LIST = %w[Train Car Boat].freeze
+    abc = [:a, :b, :c]
+    xyz = Array.new
+    @map = { a: 1 }
+    MAP = Hash.new
+    seen = Set.new
+    TAGS = Set[:a, :b].freeze
+    msg = "hi \#{abc}"
+    NAME = 'wile'
+    count = 42
+    ratio = 0.5
+    started = Time.now
+  RUBY
+  private_constant :SAMPLE
+
+  def setup = Wile.autoloads
+
+  def test_scan_source_classifies_all_types
+    res = Wile::Receivers.new([]).scan_source(SAMPLE)
+    assert_equal %w[LIST abc xyz], res[:Array]
+    assert_equal %w[ratio], res[:Float]
+    assert_equal %w[@map MAP], res[:Hash]
+    assert_equal %w[count], res[:Integer]
+    assert_equal %w[TAGS seen], res[:Set]
+    assert_equal %w[NAME msg], res[:String]
+    assert_equal %w[started], res[:Time]
+  end
+
+  def test_scan_files_and_or_writes
+    src = "Foo::ITEMS ||= []\n@buf ||= ::String.new\n"
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, 'sample.rb')
+      File.write(path, src)
+      res = Wile::Receivers.new([path]).scan
+      assert_equal %w[ITEMS], res[:Array]
+      assert_equal %w[@buf], res[:String]
+    end
+  end
+end

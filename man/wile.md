@@ -71,6 +71,7 @@ Run `wile list` to list all tasks, or `wile help <task>` for details.
 - **order**: Suggest method ordering in ruby files (see **ORDER**).
 - **oscheck**: Verify system commands and versions (see **OSCHECK**).
 - **publish**: Publish new version to RubyGems (see **PUBLISH**).
+- **receivers**: List variable and constant receiver types (see **RECEIVERS**).
 - **review**: Interactively review project files (see **REVIEW**).
 - **ruby**: List all ruby files in project or git (see **RUBY**).
 - **tc**: List custom unit tests (see **TC**).
@@ -589,6 +590,32 @@ Release steps:
 3. **Commit, Tag & Push**: Stages `History.txt`, commits with `--no-verify`
    (since tests already ran), creates an annotated Git tag for `<version>`,
    and runs `git push --follow-tags`.
+
+## RECEIVERS
+
+Wile scans Ruby source files under `lib/**/*.rb` with Prism and lists variable
+and constant names whose assignments resolve to known built-in Ruby receiver
+types:
+
+    $ wile receivers                # List variables and constants by type
+
+Detected types:
+
+- **Array**: Array literals (`[...]`, `%w[...]`, `%i[...]`), `Array.new`,
+  `Array[...]`, and `Array(...)`.
+- **Float**: Float literals and `Float(...)`.
+- **Hash**: Hash literals (`{...}`), `Hash.new`, `Hash[...]`, and `Hash(...)`.
+- **Integer**: Integer literals and `Integer(...)`.
+- **Set**: `Set.new` and `Set[...]`.
+- **String**: String and interpolated string literals, `String.new`, and
+  `String(...)`.
+- **Time**: `Time.new`, `Time.now`, `Time.at`, `Time.utc`, `Time.gm`,
+  `Time.local`, `Time.mktime`, `Time.parse`, `Time.strptime`, and
+  `Time.iso8601`.
+
+Assignments include local, instance, class, global, and constant writes (`=`
+and `||=`), unwrapping trailing `.freeze` calls. Empty type tables are
+omitted.
 
 ## REVIEW
 

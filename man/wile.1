@@ -139,6 +139,9 @@ for details.
 \f[B]publish\f[R]: Publish new version to RubyGems (see
 \f[B]PUBLISH\f[R]).
 .IP \[bu] 2
+\f[B]receivers\f[R]: List variable and constant receiver types (see
+\f[B]RECEIVERS\f[R]).
+.IP \[bu] 2
 \f[B]review\f[R]: Interactively review project files (see
 \f[B]REVIEW\f[R]).
 .IP \[bu] 2
@@ -867,6 +870,45 @@ appends a timestamp and \f[V]md5sum\f[R] entry to \f[V]History.txt\f[R].
 \f[V]--no-verify\f[R] (since tests already ran), creates an annotated
 Git tag for \f[V]<version>\f[R], and runs
 \f[V]git push --follow-tags\f[R].
+.SH RECEIVERS
+.PP
+Wile scans Ruby source files under \f[V]lib/**/*.rb\f[R] with Prism and
+lists variable and constant names whose assignments resolve to known
+built-in Ruby receiver types:
+.IP
+.nf
+\f[C]
+$ wile receivers                # List variables and constants by type
+\f[R]
+.fi
+.PP
+Detected types:
+.IP \[bu] 2
+\f[B]Array\f[R]: Array literals (\f[V][...]\f[R], \f[V]%w[...]\f[R],
+\f[V]%i[...]\f[R]), \f[V]Array.new\f[R], \f[V]Array[...]\f[R], and
+\f[V]Array(...)\f[R].
+.IP \[bu] 2
+\f[B]Float\f[R]: Float literals and \f[V]Float(...)\f[R].
+.IP \[bu] 2
+\f[B]Hash\f[R]: Hash literals (\f[V]{...}\f[R]), \f[V]Hash.new\f[R],
+\f[V]Hash[...]\f[R], and \f[V]Hash(...)\f[R].
+.IP \[bu] 2
+\f[B]Integer\f[R]: Integer literals and \f[V]Integer(...)\f[R].
+.IP \[bu] 2
+\f[B]Set\f[R]: \f[V]Set.new\f[R] and \f[V]Set[...]\f[R].
+.IP \[bu] 2
+\f[B]String\f[R]: String and interpolated string literals,
+\f[V]String.new\f[R], and \f[V]String(...)\f[R].
+.IP \[bu] 2
+\f[B]Time\f[R]: \f[V]Time.new\f[R], \f[V]Time.now\f[R],
+\f[V]Time.at\f[R], \f[V]Time.utc\f[R], \f[V]Time.gm\f[R],
+\f[V]Time.local\f[R], \f[V]Time.mktime\f[R], \f[V]Time.parse\f[R],
+\f[V]Time.strptime\f[R], and \f[V]Time.iso8601\f[R].
+.PP
+Assignments include local, instance, class, global, and constant writes
+(\f[V]=\f[R] and \f[V]||=\f[R]), unwrapping trailing \f[V].freeze\f[R]
+calls.
+Empty type tables are omitted.
 .SH REVIEW
 .PP
 Wile interactively reviews project files using \f[V]content\f[R],
