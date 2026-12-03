@@ -109,6 +109,7 @@ Gem::Specification.new do |s|
     lib/wile/autoloads/order_optimizer.rb
     lib/wile/autoloads/project.rb
     lib/wile/autoloads/readme.rb
+    lib/wile/autoloads/receivers.rb
     lib/wile/autoloads/responds.rb
     lib/wile/autoloads/test.rb
     lib/wile/autoloads/thread_pool.rb
@@ -138,6 +139,7 @@ Gem::Specification.new do |s|
     lib/wile/tasks/order.rb
     lib/wile/tasks/oscheck.rb
     lib/wile/tasks/publish.rb
+    lib/wile/tasks/receivers.rb
     lib/wile/tasks/review.rb
     lib/wile/tasks/ruby.rb
     lib/wile/tasks/tc.rb

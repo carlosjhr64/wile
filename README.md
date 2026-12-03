@@ -179,6 +179,7 @@ $ wile list --format=dictionary #>>
 + order: suggest a methods order
 + oscheck: check system command versions
 + publish: publish a new version
++ receivers: list variable and constant names by receiver type
 + review: runs review
 + ruby: lists ruby files
 + tc: lists unit tests
