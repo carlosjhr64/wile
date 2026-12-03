@@ -9,7 +9,7 @@ module Wile
   class Tasks
     using WileRefinements
 
-    RECEIVERS_USAGE = ['Takes no arguments.', 0].freeze
+    RECEIVERS_USAGE = ['Takes no arguments.', 0, Set[]].freeze
 
     # :reek:UtilityFunction
     def receivers(options)
