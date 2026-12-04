@@ -45,6 +45,7 @@ module Wile
 
     def dependencies
       sets = [[], [], ['ruby'], ['ruby']].map(&:to_set)
+      sets[1] << 'wile' unless @info.project == 'wile'
       project_files.each { scan_file(it, sets) }
       sets
     end

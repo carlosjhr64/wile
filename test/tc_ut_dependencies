@@ -26,6 +26,13 @@ class TestUtDependencies < Test::Unit::TestCase
     assert_includes ros, 'ruby'
     assert_includes dos, 'ruby'
     assert_includes run, 'colorize'
+    assert_not_includes dev, 'wile'
+  end
+
+  def test_dependencies_includes_wile_for_other_projects
+    fake_info = Struct.new(:project, :gemignore).new('other', %r{\Atest/})
+    _, dev, = Wile::Dependencies.new(fake_info).dependencies
+    assert_includes dev, 'wile'
   end
 
   def test_geminfo
