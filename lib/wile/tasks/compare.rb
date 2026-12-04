@@ -40,7 +40,8 @@ module Wile
       /^(\.gemignore|\.gitignore|\.wileignore)/,
       /^(\.dictionary|\.lexicon)/,
       /^(\.rubocop.*\.yml|\.reek.*\.yml|cucumber\.yml)/,
-      %r{^features/(support/env|step_definitions/command_steps)\.rb$}
+      %r{^features/(support/env|step_definitions/command_steps)\.rb$},
+      %r{^test/test_helper\.rb$}
     ].freeze
     private_constant :EXPECTED_CHANGES
 
