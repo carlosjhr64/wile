@@ -30,6 +30,14 @@ When(/^(?:When )?we run command$/) do
   [@stdout, @stderr].each(&:chomp!)
 end
 
+# When we run command in tty
+When(/^(?:When )?we run command in tty$/) do
+  run = -> { capture3_tty("#{@command} #{@options}") }
+  @stdout, @stderr, @status =
+    defined?(Bundler) ? Bundler.with_unbundled_env(&run) : run.call
+  [@stdout, @stderr].each(&:chomp!)
+end
+
 # Then exit status is "<status>"
 Then(/^(?:Then )?exit status is "(\d+)"$/) do |status|
   unless @status.exitstatus == status.to_i
@@ -77,6 +85,14 @@ end
 Then(/^(?:Then )?stderr is '([^']*)'$/) do |string|
   unless @stderr == string
     raise "stderr: Expected '#{string}'. Got '#{@stderr}'"
+  end
+end
+
+# Then stderr is red "<string>"
+Then(/^(?:Then )?stderr is red "([^"]*)"$/) do |string|
+  expected = "\033[0;31m#{string}\033[0m"
+  unless @stderr == expected
+    raise "stderr: Expected #{expected.inspect}. Got #{@stderr.inspect}"
   end
 end
 
