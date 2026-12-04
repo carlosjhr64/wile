@@ -2,6 +2,8 @@
 
 # wile: os `diff`
 
+COLORS = String.color_codes.keys.join('|')
+
 # Given command "<command>"
 Given(/^(?:Given )?command "([^"]*)"$/) do |command|
   @command = command
@@ -59,6 +61,11 @@ Then(/^(?:Then )?stdout is ("[^"]*")$/) do |string|
   end
 end
 
+# Then stdout is <color> "<string>"
+Then(/^(?:Then )?stdout is (#{COLORS}) "([^"]*)"$/) do |color, string|
+  assert_colored(@stdout, color, string)
+end
+
 # Then stdout is fixture '<filename>'
 Then(/^(?:Then )?stdout is fixture ['"]([^'"]*)['"]$/) do |filename|
   path = File.file?(filename) ? filename : "features/fixtures/#{filename}"
@@ -88,12 +95,9 @@ Then(/^(?:Then )?stderr is '([^']*)'$/) do |string|
   end
 end
 
-# Then stderr is red "<string>"
-Then(/^(?:Then )?stderr is red "([^"]*)"$/) do |string|
-  expected = "\033[0;31m#{string}\033[0m"
-  unless @stderr == expected
-    raise "stderr: Expected #{expected.inspect}. Got #{@stderr.inspect}"
-  end
+# Then stderr is <color> "<string>"
+Then(/^(?:Then )?stderr is (#{COLORS}) "([^"]*)"$/) do |color, string|
+  assert_colored(@stderr, color, string)
 end
 
 # Then stdout includes "<string>"
