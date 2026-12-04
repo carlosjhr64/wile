@@ -12,3 +12,4 @@ gem 'test-unit'
 gem 'tmuxinator'
 ## development ##
 gem 'irbtools'
+gem 'neovim'
