@@ -2,7 +2,7 @@
 colora       1.0.250401
 colorize     1.1.0
 cucumber     12.0.1
-help_parser  9.0.240926
+help_parser  10.0.261206
 parser       3.3.14
 reek         6.6.0
 ripper-tags  1.0.2

@@ -1,11 +1,11 @@
 Gem::Specification.new do |s|
   ## INFO ##
   s.name     = 'wile'
-  s.version  = '0.9.261204'
+  s.version  = '0.9.261206'
   s.homepage = 'https://github.com/carlosjhr64/wile'
   s.author   = 'CarlosJHR64'
   s.email    = 'carlosjhr64@gmail.com'
-  s.date     = '2026-12-04'
+  s.date     = '2026-12-06'
   s.licenses = ['MIT']
   ## DESCRIPTION ##
   s.summary  = <<~SUMMARY
@@ -160,7 +160,7 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'colora', '~> 1.0', '>= 1.0.250401'
   s.add_runtime_dependency 'colorize', '~> 1.1', '>= 1.1.0'
   s.add_runtime_dependency 'cucumber', '~> 12.0', '>= 12.0.1'
-  s.add_runtime_dependency 'help_parser', '~> 9.0', '>= 9.0.240926'
+  s.add_runtime_dependency 'help_parser', '~> 10.0', '>= 10.0.261206'
   s.add_runtime_dependency 'parser', '~> 3.3', '>= 3.3.14'
   s.add_runtime_dependency 'reek', '~> 6.6', '>= 6.6.0'
   s.add_runtime_dependency 'ripper-tags', '~> 1.0', '>= 1.0.2'
