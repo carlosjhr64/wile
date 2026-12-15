@@ -153,7 +153,6 @@ Gem::Specification.new do |s|
     lib/wile/wile_refinements.rb
     man/wile.1
     man/wile.md
-    pkg/README.md
   ]
   s.executables << 'wile'
   ## REQUIREMENTS ##

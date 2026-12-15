@@ -7,6 +7,7 @@
   (\w+\.gemspec)   | # Exclude development and repo maintenance files:
   (Gemfile)        |
   (History\.)      |
+  (pkg/)           |
   (sig/)           |
   (test/)          |
   (tmp/)           |
