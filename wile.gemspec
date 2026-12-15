@@ -1,11 +1,11 @@
 Gem::Specification.new do |s|
   ## INFO ##
   s.name     = 'wile'
-  s.version  = '0.9.261206'
+  s.version  = '0.9.261215'
   s.homepage = 'https://github.com/carlosjhr64/wile'
   s.author   = 'CarlosJHR64'
   s.email    = 'carlosjhr64@gmail.com'
-  s.date     = '2026-12-06'
+  s.date     = '2026-12-15'
   s.licenses = ['MIT']
   ## DESCRIPTION ##
   s.summary  = <<~SUMMARY
@@ -157,16 +157,18 @@ Gem::Specification.new do |s|
   ]
   s.executables << 'wile'
   ## REQUIREMENTS ##
-  s.add_runtime_dependency 'colora', '~> 1.0', '>= 1.0.250401'
+  s.add_runtime_dependency 'colora', '~> 2.0', '>= 2.0.261215'
   s.add_runtime_dependency 'colorize', '~> 1.1', '>= 1.1.0'
   s.add_runtime_dependency 'cucumber', '~> 12.0', '>= 12.0.1'
+  s.add_runtime_dependency 'etc', '~> 1.5', '>= 1.5.1'
+  s.add_runtime_dependency 'fileutils', '~> 1.8', '>= 1.8.1'
   s.add_runtime_dependency 'help_parser', '~> 10.0', '>= 10.0.261206'
   s.add_runtime_dependency 'parser', '~> 3.3', '>= 3.3.14'
   s.add_runtime_dependency 'reek', '~> 6.6', '>= 6.6.0'
   s.add_runtime_dependency 'ripper-tags', '~> 1.0', '>= 1.0.2'
   s.add_runtime_dependency 'rubocop', '~> 1.93', '>= 1.93.0'
-  s.add_runtime_dependency 'test-unit', '~> 3.7', '>= 3.7.9'
-  s.add_runtime_dependency 'tmuxinator', '~> 3.4', '>= 3.4.2'
+  s.add_runtime_dependency 'test-unit', '~> 3.8', '>= 3.8.0'
+  s.add_runtime_dependency 'tmuxinator', '~> 3.4', '>= 3.4.3'
   s.requirements << 'agy: 1.5'
   s.requirements << 'apt-get: 2.6'
   s.requirements << 'clear: 6.4'
