@@ -160,8 +160,6 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'colora', '~> 2.0', '>= 2.0.261215'
   s.add_runtime_dependency 'colorize', '~> 1.1', '>= 1.1.0'
   s.add_runtime_dependency 'cucumber', '~> 12.0', '>= 12.0.1'
-  s.add_runtime_dependency 'etc', '~> 1.5', '>= 1.5.1'
-  s.add_runtime_dependency 'fileutils', '~> 1.8', '>= 1.8.1'
   s.add_runtime_dependency 'help_parser', '~> 10.0', '>= 10.0.261206'
   s.add_runtime_dependency 'parser', '~> 3.3', '>= 3.3.14'
   s.add_runtime_dependency 'reek', '~> 6.6', '>= 6.6.0'

@@ -85,7 +85,6 @@ GEM
       zeitwerk (~> 2.6)
     erb (6.1.0)
     erubi (1.13.1)
-    etc (1.5.1)
     every_day_irb (2.3.0)
       cd (~> 1.0)
       irb
@@ -104,7 +103,6 @@ GEM
     ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     ffi (1.17.4-x86_64-linux-musl)
-    fileutils (1.8.1)
     fuzzy-string-match (1.0.1)
       RubyInline (>= 3.8.6)
     help_parser (10.0.261206)
@@ -252,8 +250,6 @@ DEPENDENCIES
   colora
   colorize
   cucumber
-  etc
-  fileutils
   help_parser
   irbtools
   neovim

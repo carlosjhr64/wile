@@ -59,6 +59,7 @@ ConstantWriteNode
 Content
 Copier
 DEFAULT_FILE
+DEFAULT_GEMS
 DEF_METHOD
 DEPENDENCIES_USAGE
 DEPENDENCY_SCRAPES
@@ -499,6 +500,7 @@ default_external
 default_gem
 default_msg
 default_run_msg
+default_stubs
 default_workers
 define
 delete
@@ -692,6 +694,7 @@ gem_installed
 gem_label
 gem_majors
 gem_name
+gem_type
 gem_which
 gemcheck
 gemcmd

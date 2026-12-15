@@ -39,15 +39,15 @@ module Wile
       libs.map { gem_which(it) }.select { it.type == :gem }.uniq(&:name)
     end
 
-    def osinfo(os)
-      os.map { os_which(it) }.select { it.type == :os }.uniq
-    end
-
     def dependencies
       sets = [[], ['neovim'], ['ruby'], ['ruby']].map(&:to_set)
       sets[1] << 'wile' unless @info.project == 'wile'
       project_files.each { scan_file(it, sets) }
       sets
+    end
+
+    def osinfo(os)
+      os.map { os_which(it) }.select { it.type == :os }.uniq
     end
 
     def self.irbrc? = File.file?('.irbrc') && Git.files.include?('.irbrc')
@@ -100,6 +100,8 @@ module Wile
   class Dependencies::Resolver
     using UtilitiesRefinements
 
+    DEFAULT_GEMS = Gem::Specification.default_stubs.to_set(&:name).freeze
+
     LIB_TYPE = {
       stdrb: %r{/ruby/\d+\.\d+\.\d+/([-\w]+)(/[-\w]+)*.rb$},
       stdso: %r{/ruby/\d+\.\d+\.\d+/[-\w]+/([-\w]+).so$},
@@ -108,7 +110,7 @@ module Wile
 
     OS_CMDS = %w[which].freeze
 
-    private_constant :LIB_TYPE, :OS_CMDS
+    private_constant :DEFAULT_GEMS, :LIB_TYPE, :OS_CMDS
 
     def initialize(verbose, cmd_ver)
       @verbose = verbose
@@ -124,9 +126,16 @@ module Wile
       nil
     end
 
+    def self.gem_type(gem_name, path)
+      return :gem unless DEFAULT_GEMS.include?(gem_name)
+
+      path.end_with?('.so') ? :stdso : :stdrb
+    end
+
     def self.parse_gem_path(path, name)
       if (mdt = %r{/gems/([-\w]+)-(\d+\.\d+\.\d+)}.match(path))
-        Dependencies::GemInfo.new(mdt[1], mdt[2], :gem, path, name)
+        gem = mdt[1]
+        Dependencies::GemInfo.new(gem, mdt[2], gem_type(gem, path), path, name)
       elsif (type, md = lib_type(path))
         Dependencies::GemInfo.new(md[1], nil, type, path, name)
       end

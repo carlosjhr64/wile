@@ -102,9 +102,13 @@ class TestUtDependencies < Test::Unit::TestCase
   end
 
   def test_gem_which_stdlib
-    res = @deps.send(:gem_which, 'fileutils')
-    assert_equal 'fileutils', res.name
-    assert_equal :stdrb, res.type
+    assert_equal :stdrb, @deps.send(:gem_which, 'fileutils').type
+    assert_equal :stdso, @deps.send(:gem_which, 'etc').type
+    res = Wile::Dependencies.const_get(:Resolver)
+    type = ->(path) { res.parse_gem_path(path, '').type }
+    assert_equal :stdrb, type['/gems/fileutils-1.8.1/lib/fileutils.rb']
+    assert_equal :stdso, type['/gems/etc-1.5.1/lib/etc.so']
+    assert_equal :gem, type['/gems/colorize-1.1.0/lib/colorize.rb']
   end
 
   def test_custom_cmd_ver_injection
