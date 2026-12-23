@@ -14,17 +14,18 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "WILE" "1" "December 2026" "wile 0.10.261223" "User Commands"
+.TH "" "" "" "" ""
 .hy
-.SH NAME
+.SH wile
+.SS NAME
 .PP
 wile \[en] prescriptive task dispatcher for Ruby gem projects
-.SH SYNOPSIS
+.SS SYNOPSIS
 .PP
 \f[V]wile [<task>] [<args>...] [:<options>...]\f[R]
 .PP
 \f[V]wile <options>...\f[R]
-.SH DESCRIPTION
+.SS DESCRIPTION
 .PP
 \f[B]Wile\f[R] is a prescriptive task dispatcher for Ruby gem projects,
 built around a living project template.
@@ -32,7 +33,7 @@ built around a living project template.
 It scaffolds new projects from the template, keeps existing ones aligned
 with it, and automates workflow steps \[en] gemspec upkeep, testing, and
 release.
-.SH GET STARTED
+.SS GET STARTED
 .IP \[bu] 2
 \f[V]wile\f[R]: Display manual page.
 .IP \[bu] 2
@@ -43,7 +44,7 @@ release.
 \f[V]wile help [<task>]\f[R]: Show help for task(s).
 .IP \[bu] 2
 \f[V]wile test [<file> [<method>]]\f[R]: Run project test suites.
-.SH GLOBAL OPTIONS
+.SS GLOBAL OPTIONS
 .IP \[bu] 2
 \f[V]-h\f[R], \f[V]--help\f[R]: Show help summary.
 .IP \[bu] 2
@@ -78,7 +79,7 @@ release.
 \f[V]-t\f[R], \f[V]--trace\f[R]: Trace execution.
 .IP \[bu] 2
 \f[V]-y\f[R], \f[V]--yes\f[R]: Answer yes to all prompts.
-.SH TASKS
+.SS TASKS
 .PP
 Run \f[V]wile list\f[R] to list all tasks, or \f[V]wile help <task>\f[R]
 for details.
@@ -161,7 +162,7 @@ for details.
 \f[B]TODO\f[R]).
 .IP \[bu] 2
 \f[B]update\f[R]: Update project files (see \f[B]UPDATE\f[R]).
-.SH BUILD
+.SS BUILD
 .PP
 Wile builds the gem package from the project gemspec into the working
 directory (\f[V]<project>-<version>.gem\f[R]):
@@ -193,7 +194,7 @@ Options:
 \f[V]-f\f[R], \f[V]--force\f[R]: Force build even if Git status is
 dirty, a stale gem package exists, or the gemspec has not been touched
 recently.
-.SH BUMP
+.SS BUMP
 .PP
 Wile bumps the project version number across \f[V].version\f[R],
 \f[V]lib/<project>.rb\f[R], \f[V]README.md\f[R], and
@@ -225,7 +226,7 @@ The updated version is written to \f[V].version\f[R] and substituted
 into the first matching \f[V]\[rs]d+\[rs].\[rs]d+\[rs].\[rs]d+\f[R]
 pattern found in \f[V]lib/<project>.rb\f[R], \f[V]README.md\f[R], and
 the project gemspec.
-.SH COMPARE
+.SS COMPARE
 .PP
 Wile compares project files against the living template in
 \f[V]cache/\f[R], honoring \f[V].wileignore\f[R]:
@@ -260,7 +261,7 @@ Arguments:
 .IP \[bu] 2
 \f[V]<match>...\f[R]: Optional patterns filtering files to compare and
 diff.
-.SH CONTENT
+.SS CONTENT
 .PP
 Wile inspects Ruby source files, displaying class, module, and method
 definitions alongside their line counts and referenced dependency calls:
@@ -293,7 +294,7 @@ without color.
 .IP \[bu] 2
 \f[V]--dump\f[R]: Dump internal S-expression AST structure to stdout
 with source header on stderr.
-.SH CP
+.SS CP
 .PP
 Wile copies template files from the living template cache into the
 project directory, keeping scaffolded files synchronized with upstream
@@ -328,7 +329,7 @@ project.
 .IP \[bu] 2
 \f[V]-t\f[R], \f[V]--trace\f[R]: Trace execution, displaying skipped
 files in grey and copied files in green.
-.SH DEPENDENCIES
+.SS DEPENDENCIES
 .PP
 Wile scrapes Git-tracked Ruby files and \f[V].irbrc\f[R] to detect and
 list the project\[cq]s Ruby gem and system-command dependencies:
@@ -365,7 +366,7 @@ against actual OS calls by \f[V]test/tc_comments\f[R]).
 Commands provided by the project\[cq]s own \f[V]bin\f[R] directories are
 excluded.
 Versions are resolved via Wile\[cq]s command version registry.
-.SH DICTIONARY
+.SS DICTIONARY
 .PP
 Wile provides trigram-based spell checking across \f[V]README.md\f[R],
 \f[V]bin/*\f[R], and \f[V]lib/**/*.rb\f[R] via
@@ -388,7 +389,7 @@ prompting.
 .IP \[bu] 2
 \f[V]-y\f[R], \f[V]--yes\f[R]: Answer yes to confirmation prompt
 (auto-accept updates).
-.SH GEMCHECK
+.SS GEMCHECK
 .PP
 Wile checks for missing gems in the currently running Ruby version
 compared to installed versions managed by \f[V]rbenv\f[R].
@@ -426,7 +427,7 @@ Options:
 .IP \[bu] 2
 \f[V]-a\f[R], \f[V]--all\f[R]: Search across all installed Ruby versions
 instead of only the previous version.
-.SH GEMFILE
+.SS GEMFILE
 .PP
 Wile generates a project \f[V]Gemfile\f[R] directly from dependencies.
 It classifies gems into runtime and development groups based on
@@ -452,7 +453,7 @@ gem \[aq]reek\[aq]
 gem \[aq]rubocop\[aq]
 \f[R]
 .fi
-.SH HELP
+.SS HELP
 .PP
 Wile scrapes task documentation directly from the header comments of
 task source files in \f[V].wile/*.rb\f[R] and
@@ -470,7 +471,7 @@ Arguments:
 .IP \[bu] 2
 \f[V]<task>...\f[R]: One or more task names or partial names to inspect.
 When omitted, Wile displays help for \f[V]help\f[R] and \f[V]list\f[R].
-.SH INFO
+.SS INFO
 .PP
 Wile displays project metadata, description, and dependency
 configuration synthesized from project dotfiles, \f[V]README.md\f[R],
@@ -502,7 +503,7 @@ testing.
 .PP
 \f[V]wile info\f[R] takes no arguments and must be executed from the
 project root.
-.SH INSTALL
+.SS INSTALL
 .PP
 Wile builds the project gem and installs it into the local Ruby
 environment using \f[V]gem install --no-document --local\f[R].
@@ -526,7 +527,7 @@ Options:
 .IP \[bu] 2
 \f[V]-f\f[R], \f[V]--force\f[R]: Force installation without requiring
 clean git status or up-to-date gemspec checks.
-.SH LEXICON
+.SS LEXICON
 .PP
 Wile enforces vocabulary control across \f[V]lib/**/*.rb\f[R] using AST
 parsing in \f[V]test/tc_lexicon\f[R].
@@ -548,7 +549,7 @@ prompting.
 .IP \[bu] 2
 \f[V]-y\f[R], \f[V]--yes\f[R]: Answer yes to confirmation prompt
 (auto-accept updates).
-.SH LIST
+.SS LIST
 .PP
 Wile lists available built-in and custom tasks with optional pattern
 filtering and multiple output formats:
@@ -583,7 +584,7 @@ scripts.
 .IP \[bu] 2
 \f[B]CODE\f[R]: Unformatted usage comment lines extracted from task
 source files.
-.SH METHODS
+.SS METHODS
 .PP
 Wile performs lightweight static analysis across tracked Ruby files
 under \f[V]lib/\f[R] and classifies defined and called methods into
@@ -640,7 +641,7 @@ Receivers named \f[V]options\f[R], \f[V]it\f[R], or ending in a trailing
 underscore (e.g.\ \f[V]node_\f[R], \f[V]sym_\f[R]) are skipped from
 \f[B]Undefined\f[R] when unresolved, allowing intentional opt-out for
 dynamic or third-party AST objects.
-.SH MKDIR
+.SS MKDIR
 .PP
 Wile creates a new Ruby gem project directory scaffolded from the living
 template in \f[V]cache/\f[R]:
@@ -679,7 +680,7 @@ name, and deletes the \f[V].erb\f[R] templates.
 \f[B]Git Initialization\f[R]: Initializes a new Git repository
 (\f[V]git init\f[R]) and installs template Git hooks (such as
 \f[V].git/hooks/pre-commit\f[R]).
-.SH NOTE
+.SS NOTE
 .PP
 Wile scrapes project Ruby source files and prints every line containing
 a \f[V]# NOTE\f[R] comment:
@@ -695,7 +696,7 @@ Arguments:
 .IP \[bu] 2
 \f[V]<match>...\f[R]: Optional patterns filtering Ruby file paths.
 When omitted, all project Ruby files are inspected.
-.SH NVIM
+.SS NVIM
 .PP
 Wile opens the project\[cq]s standard files in Neovim, ordered by
 internal dependency rank (\f[V]README.md\f[R], executable
@@ -716,7 +717,7 @@ Arguments and options:
 .IP \[bu] 2
 \f[V]-l\f[R], \f[V]--list\f[R]: Print file paths to stdout instead of
 launching Neovim.
-.SH ORDER
+.SS ORDER
 .PP
 Wile analyzes call dependencies and method line lengths within a Ruby
 source file to suggest an optimal top-to-bottom method order.
@@ -798,7 +799,7 @@ Arguments:
 \f[V]<sort-type|special>\f[R]: Optional sort algorithm or special
 subcommand.
 Defaults to \f[V]bcmv\f[R].
-.SH OSCHECK
+.SS OSCHECK
 .PP
 Wile checks system commands known to Wile against the host operating
 system and reports their installed versions.
@@ -829,7 +830,7 @@ Options:
 .IP \[bu] 2
 \f[V]--all\f[R]: Audit all known commands, including missing commands,
 and exit 2 (\f[V]EX_STOP\f[R]) if any command is missing.
-.SH PUBLISH
+.SS PUBLISH
 .PP
 Wile verifies project readiness, builds and pushes a new gem version to
 RubyGems, archives the package, and records the release in Git:
@@ -875,7 +876,7 @@ appends a timestamp and \f[V]md5sum\f[R] entry to \f[V]History.txt\f[R].
 \f[V]--no-verify\f[R] (since tests already ran), creates an annotated
 Git tag for \f[V]<version>\f[R], and runs
 \f[V]git push --follow-tags\f[R].
-.SH RECEIVERS
+.SS RECEIVERS
 .PP
 Wile scans Ruby source files under \f[V]lib/**/*.rb\f[R] with Prism and
 lists variable and constant names whose assignments resolve to known
@@ -914,7 +915,7 @@ Assignments include local, instance, class, global, and constant writes
 (\f[V]=\f[R] and \f[V]||=\f[R]), unwrapping trailing \f[V].freeze\f[R]
 calls.
 Empty type tables are omitted.
-.SH REVIEW
+.SS REVIEW
 .PP
 Wile interactively reviews project files using \f[V]content\f[R],
 \f[V]order\f[R], \f[V]reek\f[R], and \f[V]rubocop\f[R].
@@ -948,7 +949,7 @@ stopping only on errors.
 .IP \[bu] 2
 \f[V]--only=CSV\f[R]: Comma-separated list of checks to run
 (\f[V]content\f[R], \f[V]order\f[R], \f[V]reek\f[R], \f[V]rubocop\f[R]).
-.SH RUBY
+.SS RUBY
 .PP
 Wile lists all Ruby files in the project tracked by Git, including
 \f[V].rb\f[R] source files and executable scripts with a Ruby shebang:
@@ -963,7 +964,7 @@ $ wile ruby tasks               # Filter files matching tasks
 Arguments:
 .IP \[bu] 2
 \f[V]<match>...\f[R]: Optional patterns filtering file paths.
-.SH SCORE
+.SS SCORE
 .PP
 Wile scores Ruby files using Prism by counting code words (keywords,
 identifiers, constants, labels, and literals treated as single words)
@@ -997,8 +998,8 @@ Scoring:
 \f[B]File\f[R]: The file score is \f[V]max(file_sum - context, 1)\f[R].
 .PP
 When multiple files are given, a right-aligned \f[V]total\f[R] row is
-appended.
-.SH TC
+appended (also chunked: \f[V]max(total_sum - context, 1)\f[R]).
+.SS TC
 .PP
 Wile discovers and lists test cases located in \f[V]test/tc_*\f[R]:
 .IP
@@ -1030,7 +1031,7 @@ convention) are listed first in rank order, followed by any remaining
 custom unit tests.
 When \f[V]all\f[R] is selected without \f[V]--raw\f[R], tests are
 grouped under \f[V]# Project:\f[R] and \f[V]# Wile:\f[R] headings.
-.SH TESTING
+.SS TESTING
 .PP
 Wile executes project test suites located in \f[V]test/**/tc_*\f[R].
 The \f[V]test\f[R] task supports targeted filtering by test file and
@@ -1060,7 +1061,7 @@ output.
 running them.
 .IP \[bu] 2
 \f[V]-q\f[R], \f[V]--quiet\f[R]: Run with fault-only progress style.
-.SH TODO
+.SS TODO
 .PP
 Wile displays project tasks from \f[V]TODO.md\f[R] or scrapes
 \f[V]# TODO\f[R] comments from Ruby source files:
@@ -1082,7 +1083,7 @@ Arguments:
 .IP \[bu] 2
 \f[V]<match>...\f[R]: Optional patterns filtering Ruby file paths.
 When omitted, \f[V]TODO.md\f[R] is displayed.
-.SH UPDATE
+.SS UPDATE
 .PP
 Wile synchronizes and regenerates project metadata files, keeping the
 \f[V]README.md\f[R] version, copyright notice, active console output
@@ -1127,7 +1128,7 @@ Options:
 .IP \[bu] 2
 \f[V]-f\f[R], \f[V]--force\f[R]: Proceed with updates even if the Git
 working tree has uncommitted changes.
-.SH OPTIONS DICTIONARY
+.SS OPTIONS DICTIONARY
 .PP
 Wile maintains a canonical dictionary of CLI options and conventions.
 When invoked with one or more options and no task, Wile queries this
@@ -1156,6 +1157,6 @@ Both active task flags and reserved flags for custom tasks can be
 inspected.
 If an unrecognized flag is passed or an option value fails pattern
 validation, an error is reported.
-.SH SEE ALSO
+.SS SEE ALSO
 .PP
 \f[V]ruby\f[R](1), \f[V]fish\f[R](1), \f[V]tmux\f[R](1)

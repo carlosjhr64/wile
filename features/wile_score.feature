@@ -10,7 +10,7 @@ Feature: Testing wile score task
     * Then exit status is "0"
     * Then stderr is ""
     * Then stdout includes "lib/wile/usage.rb"
-    * Then stdout does not include "total"
+    * Then stdout does not include "Total"
 
   Scenario: score multiple files with context
     * Given option "score lib/wile/run.rb lib/wile/usage.rb --context=5"
@@ -19,7 +19,7 @@ Feature: Testing wile score task
     * Then stderr is ""
     * Then stdout includes "lib/wile/run.rb"
     * Then stdout includes "lib/wile/usage.rb"
-    * Then stdout includes "total"
+    * Then stdout includes "Total"
 
   Scenario: score with no arguments
     * Given option "score"

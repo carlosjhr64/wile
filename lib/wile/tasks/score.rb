@@ -69,18 +69,18 @@ module Wile
       counts.each { |count, file| printf "%#{width}d %s\n", count, file }
     end
 
-    def run
-      counts = @files.map { [score_file(it), it] }
-      counts << [counts.sum(&:first), 'total'] if counts.size > 1
-      self.class.report(counts)
-    end
-
     def score_file(file)
       sections = Hash.new(0)
       self.class.line_data(file).each_value do |data|
         sections[data[:label]] += chunk(data[:count])
       end
       chunk(sections.values.sum { chunk(it) })
+    end
+
+    def run
+      counts = @files.map { [score_file(it), it] }
+      counts << [chunk(counts.sum(&:first)), '"Total"'] if counts.size > 1
+      self.class.report(counts)
     end
 
     def initialize(files, context = 0)

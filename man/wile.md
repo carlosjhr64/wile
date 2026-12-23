@@ -681,7 +681,8 @@ Scoring:
 2. **Section**: Each section contributes `max(section_sum - context, 1)`.
 3. **File**: The file score is `max(file_sum - context, 1)`.
 
-When multiple files are given, a right-aligned `total` row is appended.
+When multiple files are given, a right-aligned `total` row is appended
+(also chunked: `max(total_sum - context, 1)`).
 
 ## TC
 
