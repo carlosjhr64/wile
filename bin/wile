@@ -21,6 +21,7 @@ Wile::Run.new(HelpParser[Wile::VERSION, <<~HELP])
     -a --all	Apply to all targets
     --batch	Run in non-interactive batch mode
     -c --check	Run in check-only mode
+    --context=INTEGER	Number of lines of context to display
     -d --dump	Dump internal structure or data
     -f --force	Force execution without safety checks
     --format=WORD	Output format
@@ -40,7 +41,6 @@ Wile::Run.new(HelpParser[Wile::VERSION, <<~HELP])
     --clean	Remove build artifacts and temporary files
     --color=WHEN	Control colored output (always, auto, never)
     --config=FILE	Configuration file path
-    --context=INTEGER	Number of lines of context to display
     --count	Print count of matching items instead of contents
     --delete	Delete extraneous or target files
     --dereference	Follow symbolic links

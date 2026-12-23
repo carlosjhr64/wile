@@ -1,6 +1,6 @@
 # Wile
 
-* [VERSION 0.10.261215](https://github.com/carlosjhr64/wile/releases)
+* [VERSION 0.10.261223](https://github.com/carlosjhr64/wile/releases)
 * [github](https://www.github.com/carlosjhr64/wile)
 
 ## DESCRIPTION
@@ -72,6 +72,7 @@ Options:
   -a --all	Apply to all targets
   --batch	Run in non-interactive batch mode
   -c --check	Run in check-only mode
+  --context=INTEGER	Number of lines of context to display
   -d --dump	Dump internal structure or data
   -f --force	Force execution without safety checks
   --format=WORD	Output format
@@ -91,7 +92,6 @@ Reserved flags for custom tasks:
   --clean	Remove build artifacts and temporary files
   --color=WHEN	Control colored output (always, auto, never)
   --config=FILE	Configuration file path
-  --context=INTEGER	Number of lines of context to display
   --count	Print count of matching items instead of contents
   --delete	Delete extraneous or target files
   --dereference	Follow symbolic links
@@ -182,6 +182,7 @@ $ wile list --format=dictionary #>>
 + receivers: list variable and constant names by receiver type
 + review: runs review
 + ruby: lists ruby files
++ score: score Ruby files by code-word chunks
 + tc: lists unit tests
 + test: tc tests
 + todo: display TODO.md or scrape TODO comments

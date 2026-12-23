@@ -1,11 +1,11 @@
 Gem::Specification.new do |s|
   ## INFO ##
   s.name     = 'wile'
-  s.version  = '0.10.261215'
+  s.version  = '0.10.261223'
   s.homepage = 'https://github.com/carlosjhr64/wile'
   s.author   = 'CarlosJHR64'
   s.email    = 'carlosjhr64@gmail.com'
-  s.date     = '2026-12-15'
+  s.date     = '2026-12-23'
   s.licenses = ['MIT']
   ## DESCRIPTION ##
   s.summary  = <<~SUMMARY
@@ -142,6 +142,7 @@ Gem::Specification.new do |s|
     lib/wile/tasks/receivers.rb
     lib/wile/tasks/review.rb
     lib/wile/tasks/ruby.rb
+    lib/wile/tasks/score.rb
     lib/wile/tasks/tc.rb
     lib/wile/tasks/test.rb
     lib/wile/tasks/todo.rb
@@ -166,7 +167,7 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'rubocop', '~> 1.93', '>= 1.93.0'
   s.add_runtime_dependency 'test-unit', '~> 3.8', '>= 3.8.0'
   s.add_runtime_dependency 'tmuxinator', '~> 3.4', '>= 3.4.3'
-  s.requirements << 'agy: 1.5'
+  s.requirements << 'agy: 1.6'
   s.requirements << 'apt-get: 2.6'
   s.requirements << 'clear: 6.4'
   s.requirements << 'diff: 3.8'

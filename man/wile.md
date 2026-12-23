@@ -34,6 +34,7 @@ testing, and release.
 - `-a`, `--all`: Apply to all targets.
 - `--batch`: Run in non-interactive batch mode.
 - `-c`, `--check`: Run in check-only mode.
+- `--context=INTEGER`: Number of lines of context to display.
 - `-d`, `--dump`: Dump internal structure or data.
 - `-f`, `--force`: Force execution without safety checks.
 - `--format=WORD`: Output format.
@@ -74,6 +75,7 @@ Run `wile list` to list all tasks, or `wile help <task>` for details.
 - **receivers**: List variable and constant receiver types (see **RECEIVERS**).
 - **review**: Interactively review project files (see **REVIEW**).
 - **ruby**: List all ruby files in project or git (see **RUBY**).
+- **score**: Score ruby files by code-word chunks (see **SCORE**).
 - **tc**: List custom unit tests (see **TC**).
 - **test**: Run test suites (see **TESTING**).
 - **todo**: Display TODO.md or scrape files for TODO comments (see **TODO**).
@@ -654,6 +656,32 @@ files and executable scripts with a Ruby shebang:
 Arguments:
 
 - `<match>...`: Optional patterns filtering file paths.
+
+## SCORE
+
+Wile scores Ruby files using Prism by counting code words (keywords,
+identifiers, constants, labels, and literals treated as single words) and
+folding counts across three cognitive-chunking levels: line, section
+(enclosing module, class, or method), and file.
+
+    $ wile score lib/wile/run.rb                   # Score a single file
+    $ wile score lib/wile/*.rb                     # Score files with total
+    $ wile score lib/wile/*.rb --context=5         # Chunk with context 5
+
+Arguments and options:
+
+- `<file>...`: One or more Ruby file paths to score.
+- `--context=INTEGER`: Chunk size subtracted at each level (default `0`,
+  minimum `1` per level).
+
+Scoring:
+
+1. **Line**: Each code line contributes `max(words - context, 1)` to its
+   enclosing section label (matching `wile content` scopes).
+2. **Section**: Each section contributes `max(section_sum - context, 1)`.
+3. **File**: The file score is `max(file_sum - context, 1)`.
+
+When multiple files are given, a right-aligned `total` row is appended.
 
 ## TC
 

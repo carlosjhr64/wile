@@ -66,6 +66,7 @@ lib/wile/tasks/publish.rb
 lib/wile/tasks/receivers.rb
 lib/wile/tasks/review.rb
 lib/wile/tasks/ruby.rb
+lib/wile/tasks/score.rb
 lib/wile/tasks/tc.rb
 lib/wile/tasks/test.rb
 lib/wile/tasks/todo.rb

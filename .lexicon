@@ -27,11 +27,13 @@ Bumper
 CALL_NAME
 CASGN_CONST
 CASGN_TYPES
+CLASS_VARIABLE
 CLEAN_DIRS
 CLRS
 COMMON_CLASSES
 COMPARE_USAGE
 CONFIG
+CONSTANT
 CONST_NODES
 CONTENT_USAGE
 CP_USAGE
@@ -120,6 +122,7 @@ Float
 FloatNode
 GEMCHECK_USAGE
 GEMFILE_USAGE
+GLOBAL_VARIABLE
 Gem
 GemChecker
 GemInfo
@@ -131,13 +134,16 @@ GlobalVariableOrWriteNode
 GlobalVariableWriteNode
 GzipWriter
 HELP_USAGE
+HEREDOC_START
 Hash
 HashNode
 Help
 HelpParser
+IDENTIFIER
 INFINITY
 INFO_USAGE
 INSTALL_USAGE
+INSTANCE_VARIABLE
 IO
 Info
 InfoDisplay
@@ -150,11 +156,13 @@ InterpolatedStringNode
 JSON
 KERNEL
 Kernel
+LABEL
 LEXICON_USAGE
 LIB_TYPE
 LISTS
 LIST_USAGE
 LOCAL_DIR
+Labeler
 LexiconUpdater
 LoadError
 LocalVariableOrWriteNode
@@ -162,6 +170,7 @@ LocalVariableWriteNode
 MATCHERS
 METHODS_USAGE
 METHOD_CALL
+METHOD_NAME
 MKDIR_USAGE
 MODES
 MTHD
@@ -195,6 +204,10 @@ PASCAL_KEY
 PATH_NODES
 PATH_SEPARATOR
 PATTERNS
+PERCENT_LOWER_I
+PERCENT_LOWER_W
+PERCENT_UPPER_I
+PERCENT_UPPER_W
 PERM_WIDTH
 PLUGINS
 PROJECT_DIRS
@@ -214,6 +227,7 @@ RBENV_INIT_LINE
 RBENV_URL
 RECEIVERS_USAGE
 REF
+REGEXP_BEGIN
 RELEASES_URL
 REQUIRED_BOOTSTRAP_GEMS
 REQUIRED_COMMANDS
@@ -242,16 +256,19 @@ RubyLister
 Run
 RuntimeError
 SCOPES
+SCORE_USAGE
 SCRIPT
 SHA256
 SLOW_TESTS
 SORTS
 SPECIALS
+STRING_BEGIN
 STRUCT_TYPES
 SUPPORTED_SHELLS
 SYM_OP
 Scanner
 ScopeTracker
+Scorer
 ScriptError
 SelfNode
 Set
@@ -296,9 +313,12 @@ VALIDATORS
 VERSION
 Version
 Visitor
+WORD_PREFIXES
+WORD_TYPES
 WRITE_NODES
 Wile
 WileRefinements
+XSTRING_BEGIN
 Zlib
 _
 __dir__
@@ -495,6 +515,7 @@ cyan
 data
 date
 def_body
+def_label
 def_scope
 default_external
 default_gem
@@ -591,6 +612,7 @@ emit_receiver_call
 emit_struct
 emitter
 empty
+end_line
 end_with
 ensure_commands
 ensure_fish
@@ -793,6 +815,7 @@ known_constants
 known_type
 label
 label_undefined
+labels
 lambda_node
 last
 last_line
@@ -811,6 +834,7 @@ light_black
 light_blue
 limit
 line
+line_data
 lines
 lines_shift
 list
@@ -818,7 +842,9 @@ ljust
 load_dependencies
 load_groups
 load_task
+loc
 local
+location
 loop
 lstrip
 m
@@ -951,6 +977,7 @@ packages
 pad
 padded_value
 padding
+paint
 pair
 pair_majors
 pairs
@@ -961,6 +988,7 @@ parse_checks
 parse_content_line
 parse_file
 parse_gem_path
+parse_lex_file
 parse_probe
 parse_tsv
 parse_usage
@@ -995,6 +1023,7 @@ previous_version
 print
 print_dependencies
 print_manual_rbenv_init
+printf
 prioritized_files
 private
 private_class_method
@@ -1159,6 +1188,8 @@ scope_str
 scoped_call
 scoped_def_color
 scopes
+score
+score_file
 scorer
 scrape
 scrape_help
@@ -1211,6 +1242,7 @@ split
 src
 standard_library
 start
+start_line
 start_with
 start_workers
 started
@@ -1251,6 +1283,7 @@ system
 system_commands_check
 tag
 tail
+tally
 tap
 target
 target_cmd
@@ -1279,6 +1312,8 @@ to_s
 to_set
 to_sym
 todo
+token
+tokens
 top
 top_trigrams
 total
@@ -1326,6 +1361,7 @@ val
 val_
 valid_encoding
 validate
+validate_files
 validator
 validator_type_check
 validators
@@ -1387,7 +1423,9 @@ wileignore
 with_object
 with_scope
 word
+word_counts
 word_regexp
+word_token
 worker
 workers
 write

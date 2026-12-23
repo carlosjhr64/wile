@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "WILE" "1" "December 2026" "wile 0.10.261215" "User Commands"
+.TH "WILE" "1" "December 2026" "wile 0.10.261223" "User Commands"
 .hy
 .SH NAME
 .PP
@@ -54,6 +54,8 @@ release.
 \f[V]--batch\f[R]: Run in non-interactive batch mode.
 .IP \[bu] 2
 \f[V]-c\f[R], \f[V]--check\f[R]: Run in check-only mode.
+.IP \[bu] 2
+\f[V]--context=INTEGER\f[R]: Number of lines of context to display.
 .IP \[bu] 2
 \f[V]-d\f[R], \f[V]--dump\f[R]: Dump internal structure or data.
 .IP \[bu] 2
@@ -147,6 +149,9 @@ for details.
 .IP \[bu] 2
 \f[B]ruby\f[R]: List all ruby files in project or git (see
 \f[B]RUBY\f[R]).
+.IP \[bu] 2
+\f[B]score\f[R]: Score ruby files by code-word chunks (see
+\f[B]SCORE\f[R]).
 .IP \[bu] 2
 \f[B]tc\f[R]: List custom unit tests (see \f[B]TC\f[R]).
 .IP \[bu] 2
@@ -958,6 +963,41 @@ $ wile ruby tasks               # Filter files matching tasks
 Arguments:
 .IP \[bu] 2
 \f[V]<match>...\f[R]: Optional patterns filtering file paths.
+.SH SCORE
+.PP
+Wile scores Ruby files using Prism by counting code words (keywords,
+identifiers, constants, labels, and literals treated as single words)
+and folding counts across three cognitive-chunking levels: line, section
+(enclosing module, class, or method), and file.
+.IP
+.nf
+\f[C]
+$ wile score lib/wile/run.rb                   # Score a single file
+$ wile score lib/wile/*.rb                     # Score files with total
+$ wile score lib/wile/*.rb --context=5         # Chunk with context 5
+\f[R]
+.fi
+.PP
+Arguments and options:
+.IP \[bu] 2
+\f[V]<file>...\f[R]: One or more Ruby file paths to score.
+.IP \[bu] 2
+\f[V]--context=INTEGER\f[R]: Chunk size subtracted at each level
+(default \f[V]0\f[R], minimum \f[V]1\f[R] per level).
+.PP
+Scoring:
+.IP "1." 3
+\f[B]Line\f[R]: Each code line contributes
+\f[V]max(words - context, 1)\f[R] to its enclosing section label
+(matching \f[V]wile content\f[R] scopes).
+.IP "2." 3
+\f[B]Section\f[R]: Each section contributes
+\f[V]max(section_sum - context, 1)\f[R].
+.IP "3." 3
+\f[B]File\f[R]: The file score is \f[V]max(file_sum - context, 1)\f[R].
+.PP
+When multiple files are given, a right-aligned \f[V]total\f[R] row is
+appended.
 .SH TC
 .PP
 Wile discovers and lists test cases located in \f[V]test/tc_*\f[R]:
