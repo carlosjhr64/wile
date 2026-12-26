@@ -116,7 +116,7 @@ class BootstrapRubyRbenv
 
     How Wile projects use `rbenv`:
       - Each project defines its target Ruby version in `.ruby-version`, which
-        `rbenv` uses to automatically switch to the required Ruby (>= 4.0).
+        `rbenv` uses to automatically switch to the required Ruby(4).
       - `wile install` and `gem install` install gems into the user-managed
         `rbenv` Ruby environment without requiring root (`sudo`) privileges.
       - `wile gemcheck` inspects `~/.rbenv/versions` to compare installed gems
