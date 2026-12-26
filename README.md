@@ -1,6 +1,6 @@
 # Wile
 
-* [VERSION 0.10.261226](https://github.com/carlosjhr64/wile/releases)
+* [VERSION 0.11.261226](https://github.com/carlosjhr64/wile/releases)
 * [github](https://www.github.com/carlosjhr64/wile)
 
 ## DESCRIPTION
@@ -17,7 +17,7 @@ locally.
 ## INSTALL
 
 * Built for Linux (GNU tools; bootstrap scripts require Debian/Ubuntu)
-* Required Ruby version: `>= 4.0`
+* Required Ruby version: `>= 4.1`
 
 The recommended way to use `wile` is from a local git clone. Because
 project structure, template conventions, and tasks live directly in the

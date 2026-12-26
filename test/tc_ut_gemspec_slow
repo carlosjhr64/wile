@@ -12,6 +12,7 @@ class TestUtGemspec < Test::Unit::TestCase
     attr_reader :info, :gemspec
 
     def startup
+      super
       Wile.autoloads
       Wile::Info.reset!
       @info = Wile::Info.new
@@ -23,21 +24,17 @@ class TestUtGemspec < Test::Unit::TestCase
     private
 
     def silence_io
-      orig_out = $stdout.dup
-      orig_err = $stderr.dup
-      $stdout.reopen(File::NULL)
-      $stderr.reopen(File::NULL)
+      out, err = [$stdout, $stderr].map(&:dup)
+      [$stdout, $stderr].each { it.reopen(File::NULL) }
       yield
     ensure
-      $stdout.reopen(orig_out)
-      $stderr.reopen(orig_err)
-      orig_out.close
-      orig_err.close
+      $stdout.reopen(out)
+      $stderr.reopen(err)
+      [out, err].each(&:close)
     end
   end
 
   def setup
-    Wile.autoloads
     @info = self.class.info
     @gemspec = self.class.gemspec
   end
@@ -63,13 +60,14 @@ class TestUtGemspec < Test::Unit::TestCase
   end
 
   def test_ruby_floor_and_requirement
-    assert_equal '4.0', @gemspec.send(:ruby_floor, '4.1.0')
-    assert_equal "'~> 4.0'", @gemspec.ruby_requirement('4.1.0')
+    ver = ruby_version
+    assert_equal ruby_version_floor, @gemspec.send(:ruby_floor, ver)
+    assert_equal ruby_req, @gemspec.ruby_requirement(ver)
     Dir.mktmpdir do |tmp|
       spec = allocated_gemspec(tmp)
-      File.write(File.join(tmp, '.ruby-version-floor'), "4.0.0\n")
-      assert_equal '4.0.0', spec.send(:ruby_floor, '4.1.0')
-      assert_equal "'~> 4.0', '>= 4.0.0'", spec.ruby_requirement('4.1.0')
+      File.write(File.join(tmp, '.ruby-version-floor'), "4.1\n")
+      assert_equal '4.1', spec.send(:ruby_floor, ver)
+      assert_equal "'~> 4.1'", spec.ruby_requirement(ver)
     end
   end
 
@@ -78,8 +76,8 @@ class TestUtGemspec < Test::Unit::TestCase
       spec = allocated_gemspec(tmp)
       ['', 'bad', '4', '4.0.0.0', '04.0.0', '4.00.0'].each do |bad|
         File.write(File.join(tmp, '.ruby-version-floor'), bad)
-        err = assert_raise(RuntimeError) { spec.send(:ruby_floor, '4.0.7') }
-        assert_match(/\ADATAERR: Invalid \.ruby-version-floor:/, err.message)
+        ex = assert_raise(RuntimeError) { spec.send(:ruby_floor, ruby_version) }
+        assert_match(/\ADATAERR: Invalid \.ruby-version-floor:/, ex.message)
       end
     end
   end
@@ -101,16 +99,21 @@ class TestUtGemspec < Test::Unit::TestCase
     assert_match(/s\.require_paths = \['lib'\]/, content)
     assert_match(/^\s{2}s\.executables << 'wile'$/, content)
     assert_match(/s\.add_runtime_dependency 'colorize'/, content)
-    assert_match(/s\.required_ruby_version = '~> 4\.0'/, content)
+    req = Regexp.escape(ruby_req)
+    assert_match(/s\.required_ruby_version = #{req}/, content)
     assert_match(/\nend\n\z/, content)
   end
 
+  def ruby_req
+    str = ruby_version_floor
+    str.count('.') >= 2 ? "'~> #{str[/\d+\.\d+/]}', '>= #{str}'" : "'~> #{str}'"
+  end
+
   def verify_update_in_dir(tmp)
-    dest = File.join(tmp, 'sample')
-    info = Wile::Info.new(dirname: dest)
+    info = Wile::Info.new(dirname: File.join(tmp, 'sample'))
     Wile::Cache.new(info).make
     spec = Wile::Gemspec.new(info)
-    spec_file = File.join(dest, info.gemspec)
+    spec_file = File.join(info.dirname, info.gemspec)
     assert_nothing_raised { spec.update! }
     assert File.file?(spec_file)
     assert_equal spec.to_s, File.read(spec_file)

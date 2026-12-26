@@ -68,9 +68,9 @@ module Wile
   # rubocop:disable-next Style/ClassAndModuleChildren
   class Gemspec::Renderer
     def self.ruby_requirement(floor)
-      major = floor[/\d+/] || '4'
-      if floor.split('.').size >= 3
-        "'~> #{major}.0', '>= #{floor}'"
+      parts = floor.split('.')
+      if parts.size >= 3
+        "'~> #{parts[..1].join('.')}', '>= #{floor}'"
       else
         "'~> #{floor}'"
       end
