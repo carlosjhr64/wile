@@ -27,13 +27,9 @@ module Wile
   ROOT = File.expand_path('..', __dir__)
   VERSION = '0.11.261226' # Must match .version
   CUSTOM = '.wile'
-  autoload :Run,       File.join(__dir__, 'wile/run')
-  autoload :Sysexits,  File.join(__dir__, 'wile/sysexits')
-  autoload :Utilities, File.join(__dir__, 'wile/utilities')
-  # autoload 'wile/utilities_refinements'
-  autoload :UtilitiesRefinements,
-           File.join(__dir__, 'wile/utilities_refinements')
-  # autoload 'wile/wile_refinements'
-  autoload :WileRefinements,
-           File.join(__dir__, 'wile/wile_refinements')
+  autoload_relative :Run,                  'wile/run'
+  autoload_relative :Sysexits,             'wile/sysexits'
+  autoload_relative :Utilities,            'wile/utilities'
+  autoload_relative :UtilitiesRefinements, 'wile/utilities_refinements'
+  autoload_relative :WileRefinements,      'wile/wile_refinements'
 end

@@ -370,6 +370,7 @@ attr_writer
 attrs
 auto_next
 autoload
+autoload_relative
 autoloads
 backtrace
 bad
