@@ -21,6 +21,13 @@ Feature: Testing wile score task
     * Then stdout includes "lib/wile/usage.rb"
     * Then stdout includes "Total"
 
+  Scenario: score lib/wile files against fixture
+    * Given option "score $(git ls-files 'lib/wile/*.rb') --context=7"
+    * When we run command
+    * Then exit status is "0"
+    * Then stderr is ""
+    * Then stdout is fixture 'score-7.txt'
+
   Scenario: score with no arguments
     * Given option "score"
     * When we run command
