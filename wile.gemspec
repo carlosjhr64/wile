@@ -1,11 +1,11 @@
 Gem::Specification.new do |s|
   ## INFO ##
   s.name     = 'wile'
-  s.version  = '0.10.261223'
+  s.version  = '0.10.261226'
   s.homepage = 'https://github.com/carlosjhr64/wile'
   s.author   = 'CarlosJHR64'
   s.email    = 'carlosjhr64@gmail.com'
-  s.date     = '2026-12-23'
+  s.date     = '2026-12-26'
   s.licenses = ['MIT']
   ## DESCRIPTION ##
   s.summary  = <<~SUMMARY
@@ -162,6 +162,7 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'cucumber', '~> 12.0', '>= 12.0.1'
   s.add_runtime_dependency 'help_parser', '~> 10.0', '>= 10.0.261206'
   s.add_runtime_dependency 'parser', '~> 3.3', '>= 3.3.14'
+  s.add_runtime_dependency 'prism', '~> 2.3', '>= 2.3.0'
   s.add_runtime_dependency 'reek', '~> 6.6', '>= 6.6.0'
   s.add_runtime_dependency 'ripper-tags', '~> 1.0', '>= 1.0.2'
   s.add_runtime_dependency 'rubocop', '~> 1.93', '>= 1.93.0'
@@ -172,8 +173,8 @@ Gem::Specification.new do |s|
   s.requirements << 'clear: 6.4'
   s.requirements << 'diff: 3.8'
   s.requirements << 'dpkg-query: 1.21'
-  s.requirements << 'fish: 4.9'
-  s.requirements << 'gem: 4.0'
+  s.requirements << 'fish: 4.10'
+  s.requirements << 'gem: 4.1'
   s.requirements << 'git: 2.39'
   s.requirements << 'man: 2.11'
   s.requirements << 'md5sum: 9.1'

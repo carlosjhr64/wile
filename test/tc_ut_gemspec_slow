@@ -63,13 +63,13 @@ class TestUtGemspec < Test::Unit::TestCase
   end
 
   def test_ruby_floor_and_requirement
-    assert_equal '4.0.0', @gemspec.send(:ruby_floor, '4.0.7')
-    assert_equal "'~> 4.0', '>= 4.0.0'", @gemspec.ruby_requirement('4.0.7')
+    assert_equal '4.0', @gemspec.send(:ruby_floor, '4.1.0')
+    assert_equal "'~> 4.0'", @gemspec.ruby_requirement('4.1.0')
     Dir.mktmpdir do |tmp|
       spec = allocated_gemspec(tmp)
-      File.write(File.join(tmp, '.ruby-version-floor'), "4.0\n")
-      assert_equal '4.0', spec.send(:ruby_floor, '4.0.7')
-      assert_equal "'~> 4.0'", spec.ruby_requirement('4.0.7')
+      File.write(File.join(tmp, '.ruby-version-floor'), "4.0.0\n")
+      assert_equal '4.0.0', spec.send(:ruby_floor, '4.1.0')
+      assert_equal "'~> 4.0', '>= 4.0.0'", spec.ruby_requirement('4.1.0')
     end
   end
 
@@ -101,7 +101,7 @@ class TestUtGemspec < Test::Unit::TestCase
     assert_match(/s\.require_paths = \['lib'\]/, content)
     assert_match(/^\s{2}s\.executables << 'wile'$/, content)
     assert_match(/s\.add_runtime_dependency 'colorize'/, content)
-    assert_match(/s\.required_ruby_version = '~> 4\.0', '>= 4\.0\.0'/, content)
+    assert_match(/s\.required_ruby_version = '~> 4\.0'/, content)
     assert_match(/\nend\n\z/, content)
   end
 

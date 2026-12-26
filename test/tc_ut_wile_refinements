@@ -148,7 +148,7 @@ class TestUtWileRefinementsString < Test::Unit::TestCase
   def test_string_standard_library
     %w[
       Find.find Etc.nprocessors Net::HTTP#get
-      Prism::Translation::Parser.parse_file ::JSON.pretty_generate
+      OpenSSL::Digest::SHA256.hexdigest ::JSON.pretty_generate
     ].each { assert_true it.standard_library?, it }
 
     ['Wile::Tasks#methods', '#foo', '*#to_s', ''].each do |str|

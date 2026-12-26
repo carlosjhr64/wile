@@ -134,7 +134,7 @@ GEM
       ruby_engine (~> 2.0)
       ruby_version (~> 1.0)
       wirb (~> 3.0)
-    json (3.3.0)
+    json (3.3.2)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
@@ -143,7 +143,7 @@ GEM
     method_source (1.1.0)
     methodfinder (2.3.1)
     mini_mime (1.1.5)
-    msgpack (1.8.7)
+    msgpack (1.8.8)
     multi_json (1.21.2)
     multi_test (2.0.0)
     neovim (0.10.0)
@@ -171,11 +171,11 @@ GEM
     prism (2.3.0-x86_64-linux-musl)
     racc (1.8.1)
     rainbow (3.1.1)
-    rbs (4.3.0)
+    rbs (4.4.0)
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -186,10 +186,10 @@ GEM
       parser (~> 3.3.0)
       rainbow (~> 3.0)
       rexml (~> 3.1)
-    regexp_parser (2.13.4)
+    regexp_parser (2.14.0)
     reline (0.8.0)
       io-console (~> 0.9)
-    rexml (3.4.8)
+    rexml (3.5.3)
     ripper-tags (1.0.2)
     rouge (5.1.0)
       strscan (~> 3.1)
@@ -214,7 +214,7 @@ GEM
     ruby_version (1.0.3)
     spoon (0.0.6)
       ffi
-    strscan (3.2.0)
+    strscan (3.2.1)
     sys-uname (1.5.1)
       ffi (~> 1.1)
       memoist3 (~> 1.0.0)
@@ -254,6 +254,7 @@ DEPENDENCIES
   irbtools
   neovim
   parser
+  prism
   reek
   ripper-tags
   rubocop
@@ -261,4 +262,4 @@ DEPENDENCIES
   tmuxinator
 
 BUNDLED WITH
-  4.0.20
+  4.1.4
